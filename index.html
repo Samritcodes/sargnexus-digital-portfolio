@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SARGNEXUS DIGITAL — Company Portfolio</title>
+    <link rel="icon" type="image/png" href="/images/sargnexus_digital_logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Doto:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="is--landing is--loading">
+    <!-- Preloader -->
+    <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading">
+      <div class="preloader__inner">
+        <span class="preloader__label">LOADING</span>
+        <div class="preloader__track" aria-hidden="true">
+          <span class="preloader__dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fixed 3D WebGL Canvas Stage -->
+    <div id="stage" class="stage" aria-hidden="true">
+      <canvas id="webgl-canvas"></canvas>
+      <div id="pointer-light-aura" class="pointer-light-aura"></div>
+    </div>
+
+    <!-- Persistent Fixed Header -->
+    <header data-header class="site-header">
+      <div class="container site-header__inner">
+        <a href="#landing" id="brand-link" class="brand-link" aria-label="SargNexus Digital Home">
+          <img
+            id="brand-logo"
+            src="/images/sargnexus_digital_logo.png"
+            alt="SARGNEXUS DIGITAL"
+            class="brand-logo brand-logo--dark"
+          />
+          <img
+            id="brand-logo-light"
+            src="/images/sargnexus_digital_logo_light.png"
+            alt=""
+            aria-hidden="true"
+            class="brand-logo brand-logo--light"
+          />
+          <span id="brand-name" class="sr-only">SARGNEXUS DIGITAL</span>
+        </a>
+
+        <div class="site-header__actions">
+          <a href="#contact" id="talk-link" class="talk-link" data-talk>
+            <span data-scramble-text>LET'S TALK</span>
+            <span class="status-dot" aria-hidden="true"></span>
+          </a>
+
+          <button
+            type="button"
+            id="menu-toggle"
+            class="menu-toggle"
+            aria-expanded="false"
+            aria-controls="site-menu"
+          >
+            <span id="menu-toggle-label" data-scramble-text>MENU</span>
+            <svg
+              id="menu-toggle-icon"
+              class="menu-toggle__icon"
+              viewBox="0 0 8.68 9.91"
+              fill="none"
+              aria-hidden="true"
+            >
+              <line x1="0" y1="1.5" x2="8.68" y2="1.5" stroke="currentColor" stroke-width="0.91" stroke-dasharray="0.91 0.2" />
+              <line x1="0" y1="4.95" x2="8.68" y2="4.95" stroke="currentColor" stroke-width="0.91" stroke-dasharray="0.91 0.2" />
+              <line x1="0" y1="8.4" x2="8.68" y2="8.4" stroke="currentColor" stroke-width="0.91" stroke-dasharray="0.91 0.2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered > CLOSE < Trigger (Page Room -> 5-Page Carousel) -->
+    <button type="button" id="close-project-btn" data-close-button class="close-button">
+      <span aria-hidden="true">&gt;</span>
+      <span data-scramble-text>CLOSE</span>
+      <span aria-hidden="true">&lt;</span>
+    </button>
+
+    <!-- Fullscreen Dimmed Menu Backdrop & Navigation Overlay -->
+    <div id="menu-backdrop" data-menu-backdrop class="menu-backdrop" aria-hidden="true"></div>
+    <nav id="site-menu" data-menu class="site-menu" aria-label="Primary" hidden>
+      <div class="container site-menu__container">
+        <div class="site-menu__panel">
+          <ul id="menu-primary-links" class="site-menu__list"></ul>
+          <ul id="menu-social-links" class="site-menu__socials"></ul>
+        </div>
+      </div>
+      <div class="site-menu__footer">
+        <div class="container site-menu__footer-inner">
+          <a href="#privacy" id="footer-privacy" class="site-menu__legal-link" data-scramble-text>PRIVACY POLICY</a>
+          <span id="footer-copyright" class="site-menu__copyright">SARGNEXUS DIGITAL · SARGNEXUS PRIVATE LIMITED ALL RIGHTS RESERVED</span>
+          <span id="footer-year" class="site-menu__year">©2026</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Perspective Stage HUDs -->
+    <main class="perspective-root">
+      <!-- Stage 1: Landing Page HUD -->
+      <section id="landing-hud" class="landing-hud" aria-hidden="false">
+        <div class="container landing-hud__inner">
+          <div class="landing-hud__hero">
+            <div class="landing-hud__eyebrow-row">
+              <span class="landing-hud__dot" aria-hidden="true"></span>
+              <span id="landing-eyebrow" class="hud-label">SARGNEXUS DIGITAL // COMPANY PORTFOLIO</span>
+            </div>
+
+            <h1 id="landing-title" class="landing-hud__title text-shadow-legible">
+              WE BUILD. WE GROW. WE MAKE IT HAPPEN.
+            </h1>
+
+            <p id="landing-subtitle" class="landing-hud__subtitle text-shadow-legible">
+              CUSTOM SOFTWARE, PERFORMANCE MARKETING, BRAND IDENTITY &amp; CREATIVE PRODUCTION — ENGINEERED TO CONVERT DIGITAL ATTENTION INTO MEASURABLE GROWTH.
+            </p>
+
+            <div id="landing-pillars" class="landing-hud__pillars"></div>
+
+            <div class="landing-hud__cta-row">
+              <button type="button" id="landing-enter-btn" class="landing-hud__cta">
+                <span aria-hidden="true">&gt;</span>
+                <span data-scramble-text>EXPLORE PORTFOLIO</span>
+                <span aria-hidden="true">&lt;</span>
+              </button>
+              <span id="landing-scroll-hint" class="landing-hud__hint">
+                SCROLL DOWN OR CLICK TO ENTER // 05 PORTFOLIO PAGES
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 3: Project Room HUD (Page 01..05 Detail Gallery) -->
+      <section id="project-hud" data-project class="project-hud scene-tilt" aria-hidden="true">
+        <div class="project-hud__scrim-top" aria-hidden="true"></div>
+        <div class="project-hud__scrim-bottom" aria-hidden="true"></div>
+
+        <div id="project-panel" data-project-panel data-shown class="project-hud__panel">
+          <div class="project-hud__col-title">
+            <div class="project-hud__top-row">
+              <span class="hud-label">PORTFOLIO</span>
+              <div class="hud-counter-group">
+                <button type="button" id="slide-prev" class="hud-nav-btn" aria-label="Previous slide">&lt;</button>
+                <span class="hud-counter" aria-live="polite">
+                  <span id="slide-current" class="hud-counter__current">01</span>
+                  <span class="hud-counter__sep"> / </span>
+                  <span id="slide-total" class="hud-counter__total">04</span>
+                </span>
+                <button type="button" id="slide-next" class="hud-nav-btn" aria-label="Next slide">&gt;</button>
+              </div>
+            </div>
+            <h2 id="project-title" class="project-hud__title text-shadow-legible">
+              PAGE 01 // WHO WE ARE
+            </h2>
+          </div>
+
+          <div class="project-hud__details">
+            <div class="project-hud__col-info">
+              <span class="hud-label">OVERVIEW</span>
+              <p id="project-info" class="project-hud__info text-shadow-legible"></p>
+            </div>
+
+            <div class="project-hud__col-role">
+              <span class="hud-label">FOCUS</span>
+              <ul id="project-roles" class="project-hud__roles text-shadow-legible"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 2: 5-Page CRT Carousel View HUD -->
+      <section id="carousel-hud" class="carousel-hud" aria-hidden="true">
+        <div class="carousel-hud__bottom">
+          <div class="container carousel-hud__inner">
+            <div class="carousel-hud__meta">
+              <div class="carousel-hud__eyebrow-row">
+                <span class="hud-label hud-label--dark">SARGNEXUS DIGITAL PORTFOLIO</span>
+                <span id="carousel-counter" class="carousel-hud__counter">01 / 07</span>
+              </div>
+              <h2 id="carousel-title" class="carousel-hud__title">PAGE 01 // WHO WE ARE</h2>
+            </div>
+            <div class="carousel-hud__controls">
+              <div class="carousel-hud__actions">
+                <button type="button" id="carousel-prev-btn" class="carousel-hud__step" aria-label="Previous page">&lt;</button>
+                <button type="button" id="carousel-enter-btn" class="carousel-hud__enter">
+                  <span aria-hidden="true">&gt;</span>
+                  <span data-scramble-text>OPEN PAGE</span>
+                  <span aria-hidden="true">&lt;</span>
+                </button>
+                <button type="button" id="carousel-next-btn" class="carousel-hud__step" aria-label="Next page">&gt;</button>
+              </div>
+              <span class="carousel-hud__hint">SCROLL OR CLICK CARD TO EXPLORE (07 PAGES)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 4: Furnished Robotic Corridor HUD (About SargNexus Digital) -->
+      <section id="corridor-hud" class="ending-hud" aria-hidden="true">
+        <div class="ending-hud__scrim" aria-hidden="true"></div>
+        <div class="container ending-hud__inner">
+          <div class="ending-hud__left">
+            <div class="ending-hud__rail" aria-hidden="true">
+              <span class="ending-hud__arrow">▼</span>
+              <span class="ending-hud__dash"></span>
+            </div>
+            <div class="ending-hud__copy">
+              <span id="corridor-eyebrow" class="hud-label">ABOUT SARGNEXUS DIGITAL</span>
+              <h2 id="corridor-headline" class="ending-hud__headline text-shadow-legible">
+                WE BUILD DIGITAL SYSTEMS THAT MAKE BRANDS UNFORGETTABLE.
+              </h2>
+              <p id="corridor-bio" class="ending-hud__bio text-shadow-legible"></p>
+            </div>
+          </div>
+
+          <div class="ending-hud__right">
+            <div class="ending-hud__actions">
+              <button type="button" id="corridor-back-btn" class="ending-hud__btn">
+                <span aria-hidden="true">^</span>
+                <span data-scramble-text>BACK TO PAGES</span>
+              </button>
+              <button type="button" id="corridor-next-btn" class="ending-hud__btn ending-hud__btn--primary">
+                <span aria-hidden="true">&gt;</span>
+                <span data-scramble-text>INFINITE CASTLE</span>
+                <span aria-hidden="true">▼</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 5: Infinite Castle Chasm HUD (Who We Work With + Hourly Fun Fact) -->
+      <section id="castle-hud" class="castle-hud" aria-hidden="true">
+        <div class="ending-hud__scrim" aria-hidden="true"></div>
+        <div class="container ending-hud__inner">
+          <div class="ending-hud__left">
+            <div class="ending-hud__rail" aria-hidden="true">
+              <span class="ending-hud__arrow">▼</span>
+              <span class="ending-hud__dash"></span>
+              <span class="ending-hud__arrow ending-hud__arrow--bottom">▲</span>
+            </div>
+            <div class="ending-hud__copy">
+              <span id="castle-eyebrow" class="hud-label">WHO WE WORK WITH</span>
+              <h2 id="castle-headline" class="ending-hud__headline text-shadow-legible"></h2>
+              <p id="castle-bio" class="ending-hud__bio text-shadow-legible"></p>
+              <button type="button" id="castle-learn-btn" class="castle-hud__link">
+                <span aria-hidden="true">&gt;</span>
+                <span data-scramble-text>LEARN MORE</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ending-hud__right">
+            <div class="ending-fact">
+              <div class="ending-fact__top">
+                <span class="ending-fact__pulse" aria-hidden="true"></span>
+                <span id="ending-fact-meta" class="ending-fact__meta">HOURLY FACT // 01</span>
+                <button type="button" id="ending-fact-next" class="ending-fact__next" title="Preview next fact">
+                  NEXT &gt;
+                </button>
+              </div>
+              <p id="ending-fact-text" class="ending-fact__text"></p>
+              <span id="ending-fact-timer" class="ending-fact__timer">ROTATES EVERY HOUR</span>
+            </div>
+
+            <div class="ending-hud__actions">
+              <button type="button" id="castle-back-btn" class="ending-hud__btn">
+                <span aria-hidden="true">^</span>
+                <span data-scramble-text>CORRIDOR</span>
+              </button>
+              <button type="button" id="castle-next-btn" class="ending-hud__btn ending-hud__btn--primary">
+                <span aria-hidden="true">&gt;</span>
+                <span data-scramble-text>CONNECT FINALE</span>
+                <span aria-hidden="true">▼</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 6: Crimson Lantern Finale HUD (CTA + Socials + Footer) -->
+      <section id="finale-hud" class="finale-hud" aria-hidden="true">
+        <div class="finale-hud__center">
+          <div class="finale-cta-box">
+            <span class="finale-cross finale-cross--tl" aria-hidden="true">+</span>
+            <span class="finale-cross finale-cross--tr" aria-hidden="true">+</span>
+            <span class="finale-cross finale-cross--bl" aria-hidden="true">+</span>
+            <span class="finale-cross finale-cross--br" aria-hidden="true">+</span>
+
+            <div class="finale-smiley" aria-hidden="true">☺</div>
+
+            <button type="button" id="finale-cta-btn" class="finale-cta-btn">
+              <span class="finale-cta-arrow" aria-hidden="true">→</span>
+              <span class="finale-cta-copy">
+                <span id="finale-headline" class="finale-cta-title text-shadow-legible">
+                  LET'S TALK ABOUT YOUR NEXT PROJECT
+                </span>
+                <span id="finale-subtext" class="finale-cta-sub text-shadow-legible">
+                  REACH OUT DIRECTLY AND WE RESPOND WITHIN 24HRS
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <ul id="finale-socials" class="finale-socials"></ul>
+        </div>
+
+        <footer class="finale-footer">
+          <div class="container finale-footer__inner">
+            <a href="#privacy" id="finale-privacy" class="site-menu__legal-link" data-scramble-text>PRIVACY POLICY</a>
+            <span id="finale-copyright" class="site-menu__copyright">SARGNEXUS DIGITAL · SARGNEXUS PRIVATE LIMITED ALL RIGHTS RESERVED</span>
+            <div class="finale-footer__right">
+              <button type="button" id="finale-back-btn" class="finale-back-btn">^ CASTLE</button>
+              <span id="finale-year" class="site-menu__year">©2026</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Interactive Right-Edge Stage Scrubber Rail -->
+      <aside id="stage-rail" class="stage-rail" aria-label="Journey Progress">
+        <div class="stage-rail__track" aria-hidden="true">
+          <div id="stage-rail-fill" class="stage-rail__fill"></div>
+        </div>
+        <button type="button" class="stage-rail__node is--active" data-stage-target="landing">
+          <span class="stage-rail__label">00 LANDING</span>
+          <span class="stage-rail__dot"></span>
+        </button>
+        <button type="button" class="stage-rail__node" data-stage-target="carousel">
+          <span class="stage-rail__label">01 PAGES</span>
+          <span class="stage-rail__dot"></span>
+        </button>
+        <button type="button" class="stage-rail__node" data-stage-target="corridor">
+          <span class="stage-rail__label">02 CORRIDOR</span>
+          <span class="stage-rail__dot"></span>
+        </button>
+        <button type="button" class="stage-rail__node" data-stage-target="castle">
+          <span class="stage-rail__label">03 CASTLE</span>
+          <span class="stage-rail__dot"></span>
+        </button>
+        <button type="button" class="stage-rail__node" data-stage-target="finale">
+          <span class="stage-rail__label">04 CONNECT</span>
+          <span class="stage-rail__dot"></span>
+        </button>
+      </aside>
+
+      <!-- Contact / Info Modal -->
+      <aside id="info-modal" class="info-modal" hidden aria-modal="true" role="dialog">
+        <div class="info-modal__box">
+          <div class="info-modal__header">
+            <span id="info-modal-eyebrow" class="hud-label">SARGNEXUS DIGITAL // SYSTEM</span>
+            <button type="button" id="info-modal-close" class="info-modal__close" data-scramble-text>
+              CLOSE - X
+            </button>
+          </div>
+          <h2 id="info-modal-title" class="info-modal__title">CONTACT</h2>
+          <div id="info-modal-body" class="info-modal__body"></div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

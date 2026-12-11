@@ -1,0 +1,663 @@
+export interface SlideDetail {
+  id: string;
+  sectionCode: string;
+  headline: string;
+  subheadline: string;
+  bullets: string[];
+  accentColor: string;
+  badge?: string;
+  preset: 'sn-emblem' | 'grid-card' | 'metrics' | 'showcase' | 'design-board' | 'video-reel' | 'feedback' | 'contact';
+  imageUrl?: string;
+}
+
+export interface ProjectEntry {
+  slug: string;
+  pageNumber: string;
+  title: string;
+  shortTitle: string;
+  info: string;
+  roles: string[];
+  accentColor: string;
+  carouselColor: string;
+  slides: SlideDetail[];
+}
+
+export interface MenuLinkItem {
+  id: string;
+  label: string;
+  index: string;
+  action:
+    | 'landing'
+    | 'carousel'
+    | 'corridor'
+    | 'castle'
+    | 'finale'
+    | 'page-0'
+    | 'page-1'
+    | 'page-2'
+    | 'page-3'
+    | 'page-4'
+    | 'page-5'
+    | 'page-6';
+}
+
+export interface SocialLinkItem {
+  label: string;
+  href: string;
+}
+
+export interface LandingConfig {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  scrollHint: string;
+  pillars: { index: string; title: string; subtitle: string }[];
+}
+
+export interface EndingConfig {
+  eyebrow: string;
+  headline: string;
+  bio: string;
+  funFacts: string[];
+}
+
+export interface CastleConfig {
+  eyebrow: string;
+  headline: string;
+  body: string;
+  ctaLabel: string;
+}
+
+export interface FinaleConfig {
+  headline: string;
+  subtext: string;
+}
+
+export interface SiteConfig {
+  brandName: string;
+  logoUrl: string;
+  talkLabel: string;
+  closeLabel: string;
+  copyright: string;
+  year: string;
+  email: string;
+  phone: string;
+  website: string;
+  digitalWebsite: string;
+  address: string;
+  landing: LandingConfig;
+  ending: EndingConfig;
+  castle: CastleConfig;
+  finale: FinaleConfig;
+  menuItems: MenuLinkItem[];
+  socialLinks: SocialLinkItem[];
+  projects: ProjectEntry[];
+}
+
+export const SITE_CONFIG: SiteConfig = {
+  brandName: 'SARGNEXUS DIGITAL',
+  logoUrl: '/images/sargnexus_digital_logo.png',
+  talkLabel: "LET'S TALK",
+  closeLabel: 'CLOSE',
+  copyright: 'SARGNEXUS DIGITAL · SARGNEXUS PRIVATE LIMITED ALL RIGHTS RESERVED',
+  year: '©2026',
+  email: 'partners@sargnexus.digital',
+  phone: '+91 8763585769',
+  website: 'https://sargnexus.digital',
+  digitalWebsite: 'https://sargnexus.digital',
+  address: 'SREEKHEETRA VIHAR, PATRAPADA, BHUBANESWAR, ODISHA 751019',
+  landing: {
+    eyebrow: 'SARGNEXUS DIGITAL // DIGITAL MARKETING AGENCY',
+    title: 'GROW YOUR BUSINESS ONLINE.',
+    subtitle:
+      'BUILT FOR BRANDS THAT WANT TO LOOK BETTER, SHOW UP CONSISTENTLY AND TURN DIGITAL ATTENTION INTO REAL CUSTOMERS.',
+    ctaLabel: 'EXPLORE PORTFOLIO',
+    scrollHint: 'SCROLL DOWN OR CLICK TO ENTER // 07 PORTFOLIO PAGES',
+    pillars: [
+      { index: '01', title: '50+ BRANDS', subtitle: 'BUSINESSES REACHED & SCALED' },
+      { index: '02', title: '100+ PROJECTS', subtitle: 'CREATIVE & WEB DELIVERABLES' },
+      { index: '03', title: '24/7 SUPPORT', subtitle: 'CREATIVITY MEETS STRATEGY' },
+    ],
+  },
+  ending: {
+    eyebrow: 'ABOUT SARGNEXUS DIGITAL',
+    headline: 'WE BUILD DIGITAL SYSTEMS THAT MAKE BRANDS UNFORGETTABLE.',
+    bio: 'BORN OUT OF SARGNEXUS PRIVATE LIMITED IN BHUBANESWAR, WE UNITE PERFORMANCE MARKETING, MOTION CREATIVES, AND CUSTOM WEB ENGINEERING SO BRANDS LOOK SHARP AND SCALE MEASURABLY.',
+    funFacts: [
+      'A 1-SECOND DELAY IN PAGE LOAD CAN DROP MOBILE CONVERSIONS BY UP TO 20% — THAT IS WHY WE BUILD LIGHTWEIGHT CUSTOM WEB EXPERIENCES.',
+      'CAROUSEL POSTS AVERAGE 1.9X HIGHER SAVE RATES ON INSTAGRAM THAN SINGLE-IMAGE POSTS WHEN THE FIRST SLIDE HOOKS IN UNDER 2 SECONDS.',
+      'VIDEO HOOKS IN THE FIRST 3 SECONDS DETERMINE OVER 65% OF PAID META AD THUMB-STOP PERFORMANCE.',
+      'CONNECTING GRID LAYOUTS TURN CASUAL PROFILE VISITORS INTO FOLLOWERS BY CREATING AN INSTANT MUSEUM-STYLE BRAND IMPRESSION.',
+      'OPTIMIZING GOOGLE BUSINESS PROFILE PHOTOS & WEEKLY UPDATES CAN LIFT LOCAL DISCOVERY CALLS BY MORE THAN 35%.',
+      'UGC-STYLE TESTIMONIAL REELS REGULARLY OUTPERFORM STUDIO ADS IN CLICK-THROUGH RATE BECAUSE AUDIENCES TRUST REAL FACES.',
+      'SARGNEXUS DIGITAL RUNS INSIDE A THREE-PILLAR ECOSYSTEM: CUSTOM SOFTWARE, SKILLTRIX TALENT, AND PERFORMANCE GROWTH.',
+      'CONSISTENT COLOR PSYCHOLOGY ACROSS ADS, REELS, AND LANDING PAGES BOOSTS BRAND RECALL BY UP TO 80%.',
+      'RETARGETING WARM VIDEO VIEWERS ON META TYPICALLY CUTS COST PER QUALIFIED LEAD IN HALF COMPARED TO COLD TRAFFIC.',
+      'CLEAN TYPOGRAPHY AND HIGH-CONTRAST HIERARCHY MAKE MOBILE READERS 2.4X MORE LIKELY TO FINISH A BRAND STORY.',
+      'FESTIVE AND CULTURAL CAMPAIGN CREATIVES DRIVE SOME OF THE HIGHEST ORGANIC SHARE VELOCITY ALL YEAR.',
+      'PAIRING SEO STRUCTURE WITH CONVERSION-FOCUSED LANDING PAGES COMPOUNDS PAID AD EFFICIENCY OVER TIME.',
+      'FAST 24/7 CLIENT COMMUNICATION CUTS CAMPAIGN LAUNCH CYCLES FROM WEEKS DOWN TO DAYS.',
+      'MOTION GRAPHICS COMMUNICATE COMPLEX PRODUCT VALUE 3X FASTER THAN STATIC PARAGRAPHS ALONE.',
+      'A/B TESTING JUST 3 CREATIVE ANGLES PER AD SET REVEALS WINNERS THAT CAN SCALE 4X LONGER WITHOUT AD FATIGUE.',
+      'EDUCATIONAL POSTS BUILD LONG-TERM AUTHORITY SO CUSTOMERS ALREADY TRUST YOU BEFORE CLICKING "LET’S TALK".',
+      'INTERACTIVE 3D WEBGL PORTFOLIOS HOLD VISITOR DWELL TIME OVER 3X LONGER THAN STANDARD TEMPLATE PAGES.',
+      'STRONG BRAND IDENTITY IS NOT JUST A LOGO — IT IS HOW EVERY REEL, AD, AND BUTTON FEELS IN UNISON.',
+      'TRACKING SERVER-SIDE CONVERSION EVENTS RECOVERS ATTRIBUTION SIGNALS LOST TO MODERN BROWSER PRIVACY FILTERS.',
+      'MICRO-INTERACTIONS LIKE SCRAMBLE TEXT AND SMOOTH CAMERA EASING SIGNAL ENGINEERING CRAFTSMANSHIP INSTANTLY.',
+      'SHORT-FORM CINEMATIC EDITS WITH RHYTHMIC SOUND DESIGN INCREASE REWATCH LOOPS AND ALGORITHMIC REACH.',
+      'GOOD DESIGN GETS ATTENTION; CLEAR STRATEGY TURNS THAT ATTENTION INTO REVENUE.',
+      'FROM BHUBANESWAR TO GLOBAL BRANDS — DIGITAL EXCELLENCE HAS NO GEOGRAPHIC BOUNDARY.',
+      'EVERY CAMPAIGN WE LAUNCH STARTS WITH ONE QUESTION: HOW DOES THIS MOVE THE CLIENT’S REAL METRICS?',
+    ],
+  },
+  castle: {
+    eyebrow: 'WHO WE WORK WITH',
+    headline: 'STARTUPS, D2C BRANDS, AGENCIES & GROWING ENTERPRISES.',
+    body: 'BIG OR SMALL, EVERY BRAND STRATEGY AND WEBSITE IS SHAPED AROUND ITS MARKET, AUDIENCE, AND THE EXACT GROWTH BOTTLENECK IT NEEDS TO SOLVE.',
+    ctaLabel: 'LEARN MORE',
+  },
+  finale: {
+    headline: "LET'S TALK ABOUT YOUR NEXT PROJECT",
+    subtext: 'REACH OUT DIRECTLY AND WE RESPOND WITHIN 24HRS',
+  },
+  menuItems: [
+    { id: 'landing', label: 'LANDING', index: '00', action: 'landing' },
+    { id: 'page-0', label: 'WHO WE ARE', index: '01', action: 'page-0' },
+    { id: 'page-1', label: 'CAPABILITIES', index: '02', action: 'page-1' },
+    { id: 'page-2', label: 'SHOWCASE', index: '03', action: 'page-2' },
+    { id: 'page-3', label: 'DESIGNS STUDIO', index: '04', action: 'page-3' },
+    { id: 'page-4', label: 'VIDEOS & TESTIMONIES', index: '05', action: 'page-4' },
+    { id: 'page-5', label: 'CLIENT FEEDBACK', index: '06', action: 'page-5' },
+    { id: 'page-6', label: 'WHY US & CONTACT', index: '07', action: 'page-6' },
+    { id: 'carousel', label: 'ALL 07 PAGES', index: '08', action: 'carousel' },
+    { id: 'corridor', label: 'ABOUT CORRIDOR', index: '09', action: 'corridor' },
+    { id: 'castle', label: 'INFINITE CASTLE', index: '10', action: 'castle' },
+    { id: 'finale', label: 'CONNECT FINALE', index: '11', action: 'finale' },
+  ],
+  socialLinks: [
+    { label: 'Email', href: 'mailto:partners@sargnexus.digital' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sargnexus-digital-1b83a2447' },
+    { label: 'Instagram', href: 'https://www.instagram.com/sargnexus.digital' },
+    { label: 'YouTube', href: 'https://www.youtube.com/sargnexus' },
+    { label: 'Website', href: 'https://sargnexus.digital' },
+  ],
+  projects: [
+    {
+      slug: 'who-we-are',
+      pageNumber: '01',
+      title: 'PAGE 01 // WHO WE ARE',
+      shortTitle: 'WHO WE ARE',
+      info: 'SARGNEXUS DIGITAL — THE GROWTH & CREATIVE ARM OF SARGNEXUS PRIVATE LIMITED, UNITING TECHNOLOGY, BRANDING, AND DIGITAL MARKETING.',
+      roles: ['IDENTITY', 'MISSION', 'PHILOSOPHY'],
+      accentColor: '#2bc4ff',
+      carouselColor: '#0e1320',
+      slides: [
+        {
+          id: 'p1-s1',
+          sectionCode: 'PAGE 01 // 01',
+          headline: 'COMPANY INTRODUCTION',
+          subheadline: 'SARGNEXUS DIGITAL – COMPANY PORTFOLIO',
+          bullets: [
+            'Digital Marketing & Brand Growth Division of Sargnexus Private Limited',
+            'Headquartered in Bhubaneswar, Odisha — serving brands globally',
+            'Full-funnel creative studio + software engineering DNA',
+          ],
+          accentColor: '#2bc4ff',
+          badge: 'SARGNEXUS DIGITAL',
+          preset: 'sn-emblem',
+        },
+        {
+          id: 'p1-s2',
+          sectionCode: 'PAGE 01 // 02',
+          headline: 'ABOUT SARGNEXUS DIGITAL',
+          subheadline: 'MULTI-DOMAIN DIGITAL ECOSYSTEM',
+          bullets: [
+            'Sargnexus Private Limited: Custom Software, Web & AI Solutions',
+            'Sargnexus Digital: Social Media, Performance Ads & Brand Growth',
+            'SkillTrix: Industry Training, Mentorship & Talent Acceleration',
+          ],
+          accentColor: '#7c5cff',
+          badge: 'ECOSYSTEM',
+          preset: 'grid-card',
+        },
+        {
+          id: 'p1-s3',
+          sectionCode: 'PAGE 01 // 03',
+          headline: 'OUR MISSION & VISION',
+          subheadline: "RESEARCHING WHAT'S NEXT · TODAY",
+          bullets: [
+            'Mission: Help brands establish commanding online presence & ROI',
+            'Vision: Bridge high-craft creative storytelling with measurable growth',
+            'Convert digital attention into qualified leads and loyal customers',
+          ],
+          accentColor: '#e855b6',
+          badge: 'PURPOSE',
+          preset: 'metrics',
+        },
+        {
+          id: 'p1-s4',
+          sectionCode: 'PAGE 01 // 04',
+          headline: 'BRAND PHILOSOPHY',
+          subheadline: 'INNOVATE · BUILD · TRANSFORM',
+          bullets: [
+            'Strategy before aesthetics — every creative serves a business goal',
+            'Consistency across static feeds, motion reels & web touchpoints',
+            'Transparent reporting, continuous testing, zero guesswork',
+          ],
+          accentColor: '#2bc4ff',
+          badge: 'ETHOS',
+          preset: 'grid-card',
+        },
+      ],
+    },
+    {
+      slug: 'our-capabilities',
+      pageNumber: '02',
+      title: 'PAGE 02 // OUR CAPABILITIES',
+      shortTitle: 'OUR CAPABILITIES',
+      info: 'END-TO-END DIGITAL SERVICES FROM SOCIAL MEDIA MANAGEMENT & WEB DEVELOPMENT TO META/GOOGLE ADS, BRANDING, VIDEO, AND SEO.',
+      roles: ['MARKETING', 'WEB DEV', 'BRANDING'],
+      accentColor: '#7c5cff',
+      carouselColor: '#171126',
+      slides: [
+        {
+          id: 'p2-s1',
+          sectionCode: 'PAGE 02 // 01',
+          headline: 'SOCIAL MEDIA & SEO',
+          subheadline: 'SOCIAL MEDIA MANAGEMENT · SEO & GOOGLE BUSINESS PROFILE',
+          bullets: [
+            'Social Media Management: Content calendars, community & reach growth',
+            'SEO & Google Business Profile: Local rankings, maps & organic traffic',
+            'Platform-native storytelling for Instagram, LinkedIn & YouTube',
+          ],
+          accentColor: '#7c5cff',
+          badge: 'ORGANIC GROWTH',
+          preset: 'grid-card',
+        },
+        {
+          id: 'p2-s2',
+          sectionCode: 'PAGE 02 // 02',
+          headline: 'WEBSITE DEVELOPMENT',
+          subheadline: 'CUSTOM ENGINEERING & TOOLS / TECHNOLOGIES',
+          bullets: [
+            'High-converting corporate websites, portfolios & web apps',
+            'Modern Stack: React, TypeScript, Next.js, Three.js, Vite, Tailwind',
+            'Speed-optimized, mobile-first, analytics & pixel-ready builds',
+          ],
+          accentColor: '#2bc4ff',
+          badge: 'TECH STACK',
+          preset: 'metrics',
+        },
+        {
+          id: 'p2-s3',
+          sectionCode: 'PAGE 02 // 03',
+          headline: 'PERFORMANCE MARKETING',
+          subheadline: 'META ADS (FB/IG) & GOOGLE ADS (PPC)',
+          bullets: [
+            'Full-funnel lead generation & e-commerce ROAS campaigns',
+            'Audience segmentation, A/B creative testing & retargeting',
+            'Conversion API, GA4 event tracking & transparent CAC metrics',
+          ],
+          accentColor: '#11ff00',
+          badge: 'PAID MEDIA',
+          preset: 'metrics',
+        },
+        {
+          id: 'p2-s4',
+          sectionCode: 'PAGE 02 // 04',
+          headline: 'BRANDING & CONTENT',
+          subheadline: 'GRAPHIC DESIGN · CONTENT CREATION & VIDEO EDITING',
+          bullets: [
+            'Branding & Graphic Design: Visual systems, typography & brand kits',
+            'Content Creation & Video Editing: Reels, motion edits & ad hooks',
+            'Tools: Adobe Creative Suite, Figma, Premiere, After Effects, Meta Suite',
+          ],
+          accentColor: '#e855b6',
+          badge: 'STUDIO CRAFT',
+          preset: 'showcase',
+        },
+      ],
+    },
+    {
+      slug: 'creative-showcase',
+      pageNumber: '03',
+      title: 'PAGE 03 // PROJECTS & SHOWCASE',
+      shortTitle: 'CREATIVE SHOWCASE',
+      info: 'OUR CREATIVE OUTPUT ACROSS STATIC POSTS, CAROUSELS, MOTION GRAPHICS, GRIDS, UGC, CINEMATIC VIDEO, LOGOS, WEBSITES & CAMPAIGNS.',
+      roles: ['CREATIVES', 'MOTION & VIDEO', 'WEB & BRAND'],
+      accentColor: '#e855b6',
+      carouselColor: '#22101e',
+      slides: [
+        {
+          id: 'p3-s1',
+          sectionCode: 'PAGE 03 // 01',
+          headline: 'SOCIAL & GRID SYSTEMS',
+          subheadline: 'STATIC POSTS · CAROUSEL DESIGNS · CONNECTING GRIDS',
+          bullets: [
+            'Static Social Media Posts & Informative / Educational Posts',
+            'Multi-slide Carousel Designs built for saves & shares',
+            'Connecting Grid Designs creating seamless profile aesthetics',
+          ],
+          accentColor: '#2bc4ff',
+          badge: 'FEED ARCHITECTURE',
+          preset: 'showcase',
+        },
+        {
+          id: 'p3-s2',
+          sectionCode: 'PAGE 03 // 02',
+          headline: 'MOTION & CAMPAIGNS',
+          subheadline: 'GRAPHIC MOTION · FESTIVE POSTS · CAMPAIGN CREATIVES',
+          bullets: [
+            'Graphic Motion Designs & animated kinetic brand visuals',
+            'Festive & Occasion Posts tailored to seasonal brand moments',
+            'Product & Service Promotions + high-impact Campaign Creatives',
+          ],
+          accentColor: '#f5b800',
+          badge: 'CAMPAIGN LAB',
+          preset: 'showcase',
+        },
+        {
+          id: 'p3-s3',
+          sectionCode: 'PAGE 03 // 03',
+          headline: 'VIDEO & UGC STUDIO',
+          subheadline: 'PROMO · UGC · CINEMATIC · TESTIMONIAL VIDEOS',
+          bullets: [
+            'Promotional Videos & Cinematic Brand Films',
+            'Authentic UGC Content engineered for high ad click-through',
+            'Client Testimonial Videos building instant social proof',
+          ],
+          accentColor: '#e855b6',
+          badge: 'VIDEO PRODUCTION',
+          preset: 'showcase',
+        },
+        {
+          id: 'p3-s4',
+          sectionCode: 'PAGE 03 // 04',
+          headline: 'BRAND & WEB BUILDS',
+          subheadline: 'BRAND IDENTITY & LOGO DESIGNS · WEBSITE DESIGN & DEV',
+          bullets: [
+            'Brand Identity & Logo Designs with memorable visual marks',
+            'Website Design & Development tailored to convert visitors',
+            'Cohesive digital presence from logo vector to live deployment',
+          ],
+          accentColor: '#7c5cff',
+          badge: 'IDENTITY & WEB',
+          preset: 'grid-card',
+        },
+      ],
+    },
+    {
+      slug: 'design-gallery',
+      pageNumber: '04',
+      title: 'PAGE 04 // DESIGNS & CREATIVES',
+      shortTitle: 'DESIGNS STUDIO',
+      info: 'CURATED STATIC POSTS, MULTI-SLIDE CAROUSELS, CONNECTING PROFILE GRIDS, AND CAMPAIGN VISUAL SYSTEMS — EXHIBITION BAYS READY FOR ASSET DROP.',
+      roles: ['STATIC POSTS', 'CAROUSELS', 'BRAND GRIDS'],
+      accentColor: '#00e5ff',
+      carouselColor: '#0c1926',
+      slides: [
+        {
+          id: 'p4-s1',
+          sectionCode: 'PAGE 04 // 01',
+          headline: 'STATIC & FEED DESIGNS',
+          subheadline: 'BRAND POSTS · LAUNCH KEY VISUALS · EDITORIAL GRAPHICS',
+          bullets: [
+            'Exhibition Bay 01 ready for curated social campaign artwork',
+            'High-contrast editorial layouts & scroll-stopping typography',
+            'Direct 4:5 and 1:1 creative drop slots prepared for brand assets',
+          ],
+          accentColor: '#00e5ff',
+          badge: 'DESIGN BAY 01',
+          preset: 'design-board',
+        },
+        {
+          id: 'p4-s2',
+          sectionCode: 'PAGE 04 // 02',
+          headline: 'CAROUSEL & GRID SYSTEMS',
+          subheadline: 'SEAMLESS SWIPE DECKS & CONNECTING INSTAGRAM GRIDS',
+          bullets: [
+            'Exhibition Bay 02 ready for multi-slide carousel decks',
+            'Synchronized multi-tile grid spreads built for profile cohesion',
+            'Hook-driven cover frames engineered for saves & shares',
+          ],
+          accentColor: '#7c5cff',
+          badge: 'DESIGN BAY 02',
+          preset: 'design-board',
+        },
+        {
+          id: 'p4-s3',
+          sectionCode: 'PAGE 04 // 03',
+          headline: 'FESTIVE & CAMPAIGN ART',
+          subheadline: 'SEASONAL DROPS · PRODUCT LAUNCHES · PERFORMANCE ADS',
+          bullets: [
+            'Exhibition Bay 03 ready for festive & product promo creatives',
+            'Conversion-focused ad banners & story frame templates',
+            'Modular asset frames supporting instant PNG/JPG swap-in',
+          ],
+          accentColor: '#f5b800',
+          badge: 'DESIGN BAY 03',
+          preset: 'design-board',
+        },
+        {
+          id: 'p4-s4',
+          sectionCode: 'PAGE 04 // 04',
+          headline: 'BRAND IDENTITY & LOGOS',
+          subheadline: 'LOGOMARKS · PACKAGING · VISUAL GUIDELINES',
+          bullets: [
+            'Exhibition Bay 04 ready for brand identity & logo boards',
+            'Typography pairings, color palettes & digital brand kits',
+            'Built to drop custom brand sheets seamlessly into 3D frames',
+          ],
+          accentColor: '#e855b6',
+          badge: 'DESIGN BAY 04',
+          preset: 'design-board',
+        },
+      ],
+    },
+    {
+      slug: 'videos-and-testimonies',
+      pageNumber: '05',
+      title: 'PAGE 05 // VIDEOS & TESTIMONIES',
+      shortTitle: 'VIDEOS & TESTIMONIES',
+      info: 'PROMOTIONAL REELS, MOTION EDITS, UGC STORIES, AND SPOKEN CLIENT TESTIMONIES — SCREENING BAYS READY FOR VIDEO & PROOF UPLOADS.',
+      roles: ['PROMO REELS', 'UGC VIDEO', 'TESTIMONIES'],
+      accentColor: '#ff7b29',
+      carouselColor: '#24120c',
+      slides: [
+        {
+          id: 'p5-s1',
+          sectionCode: 'PAGE 05 // 01',
+          headline: 'PROMOTIONAL & BRAND REELS',
+          subheadline: 'HIGH-RETENTION EDITS · HOOK-FIRST AD CREATIVES',
+          bullets: [
+            'Screening Bay 01 ready for hero promotional videos & reels',
+            'Dynamic cuts, motion titles & sound-synced brand pacing',
+            'Built for Instagram Reels, YouTube Shorts & Meta Video Ads',
+          ],
+          accentColor: '#ff7b29',
+          badge: 'VIDEO BAY 01',
+          preset: 'video-reel',
+        },
+        {
+          id: 'p5-s2',
+          sectionCode: 'PAGE 05 // 02',
+          headline: 'UGC & PRODUCT SHOWCASES',
+          subheadline: 'AUTHENTIC CREATOR STORIES · CONVERSION DEMOS',
+          bullets: [
+            'Screening Bay 02 ready for UGC creator clips & product reels',
+            'Relatable storytelling paired with crisp product highlights',
+            'Designed for thumb-stop performance across paid social feeds',
+          ],
+          accentColor: '#2bc4ff',
+          badge: 'VIDEO BAY 02',
+          preset: 'video-reel',
+        },
+        {
+          id: 'p5-s3',
+          sectionCode: 'PAGE 05 // 03',
+          headline: 'VIDEO TESTIMONIES',
+          subheadline: 'CLIENT STORIES · FOUNDER INTERVIEWS · RESULTS ON CAMERA',
+          bullets: [
+            'Screening Bay 03 ready for recorded client testimony clips',
+            'Real partners sharing campaign ROI, speed & creative impact',
+            'Authentic video proof paired with verified brand attribution',
+          ],
+          accentColor: '#11ff00',
+          badge: 'TESTIMONY BAY',
+          preset: 'video-reel',
+        },
+        {
+          id: 'p5-s4',
+          sectionCode: 'PAGE 05 // 04',
+          headline: 'CINEMATIC MOTION FILMS',
+          subheadline: 'MOTION GRAPHICS · LAUNCH FILMS · CASE RECAPS',
+          bullets: [
+            'Screening Bay 04 ready for flagship cinematic & motion edits',
+            '2D/3D motion graphics, product reveals & kinetic typography',
+            'Prepared for final video reels and campaign showreels',
+          ],
+          accentColor: '#e855b6',
+          badge: 'MOTION BAY',
+          preset: 'video-reel',
+        },
+      ],
+    },
+    {
+      slug: 'client-feedback',
+      pageNumber: '06',
+      title: 'PAGE 06 // CLIENT FEEDBACK',
+      shortTitle: 'CLIENT FEEDBACK',
+      info: 'PARTNER TESTIMONIALS, VERIFIED REVIEWS, DIRECT FEEDBACK SCREENSHOTS, AND CLIENT SUCCESS STORIES ACROSS INDUSTRIES.',
+      roles: ['TESTIMONIALS', 'REVIEWS', 'CASE RESULTS'],
+      accentColor: '#11ff00',
+      carouselColor: '#0e1d16',
+      slides: [
+        {
+          id: 'p6-s1',
+          sectionCode: 'PAGE 06 // 01',
+          headline: 'CLIENT TESTIMONIALS',
+          subheadline: 'TRUSTED BY GROWING BRANDS & FOUNDERS',
+          bullets: [
+            '"SargNexus transformed our social feed and cut ad CPL by 42%."',
+            '"Fast turnaround on reels, carousels, and our new web platform."',
+            '"Clear weekly communication and reliable creative quality."',
+          ],
+          accentColor: '#11ff00',
+          badge: '5.0 / 5.0 RATING',
+          preset: 'feedback',
+        },
+        {
+          id: 'p6-s2',
+          sectionCode: 'PAGE 06 // 02',
+          headline: 'CLIENT REVIEWS',
+          subheadline: 'CONSISTENT EXECUTION ACROSS EVERY DELIVERABLE',
+          bullets: [
+            'Creative Strategy & Social Growth — 4.9 / 5 Partner Score',
+            'Website Speed, UI Craft & Reliability — 5.0 / 5 Partner Score',
+            'Meta & Google Ads Lead Quality — 4.9 / 5 Partner Score',
+          ],
+          accentColor: '#2bc4ff',
+          badge: 'VERIFIED REVIEWS',
+          preset: 'metrics',
+        },
+        {
+          id: 'p6-s3',
+          sectionCode: 'PAGE 06 // 03',
+          headline: 'FEEDBACK SCREENSHOTS',
+          subheadline: 'DIRECT PARTNER SIGN-OFFS & LAUNCH REACTIONS',
+          bullets: [
+            'WhatsApp & Slack approvals celebrating campaign launches',
+            'Real-time client notes on motion reels & grid rollouts',
+            'Zero-friction revision cycles and on-schedule delivery',
+          ],
+          accentColor: '#e855b6',
+          badge: 'LIVE SNAPSHOTS',
+          preset: 'feedback',
+        },
+        {
+          id: 'p6-s4',
+          sectionCode: 'PAGE 06 // 04',
+          headline: 'CLIENT SUCCESS STORIES',
+          subheadline: 'MEASURABLE OUTCOMES THAT COMPOUND',
+          bullets: [
+            '3.4x Organic Reach Lift via Connecting Grids & Reels',
+            '2.8x Qualified Lead Volume via Meta & Google Ads Funnels',
+            'Sub-second web launches driving higher demo bookings',
+          ],
+          accentColor: '#11ff00',
+          badge: 'GROWTH PROOF',
+          preset: 'metrics',
+        },
+      ],
+    },
+    {
+      slug: 'why-choose-us',
+      pageNumber: '07',
+      title: 'PAGE 07 // WHY CHOOSE US & CONTACT',
+      shortTitle: 'WHY US & CONTACT',
+      info: 'OUR STRENGTHS, WORKING APPROACH, KEY DIFFERENTIATORS, AND DIRECT CONTACT CHANNELS TO START YOUR NEXT PROJECT WITH SARGNEXUS.',
+      roles: ['APPROACH', 'DIFFERENCE', 'CONTACT'],
+      accentColor: '#f5b800',
+      carouselColor: '#1e190b',
+      slides: [
+        {
+          id: 'p7-s1',
+          sectionCode: 'PAGE 07 // 01',
+          headline: 'WHY CHOOSE SARGNEXUS DIGITAL?',
+          subheadline: 'OUR STRENGTHS · ONE UNIFIED PARTNER',
+          bullets: [
+            'Tech + Creative + Performance Marketing under one roof',
+            'Dedicated team covering strategy, design, video & code',
+            'Built for startups, SMBs & growth-stage enterprises alike',
+          ],
+          accentColor: '#f5b800',
+          badge: 'CORE STRENGTHS',
+          preset: 'grid-card',
+        },
+        {
+          id: 'p7-s2',
+          sectionCode: 'PAGE 07 // 02',
+          headline: 'OUR WORKING APPROACH',
+          subheadline: 'STRUCTURED SPRINT WORKFLOW',
+          bullets: [
+            '01 Discovery & Brand Audit -> 02 Strategy & Content Roadmap',
+            '03 Creative & Web Production -> 04 Campaign Launch & Tracking',
+            '05 Weekly Optimization & Transparent Growth Reporting',
+          ],
+          accentColor: '#2bc4ff',
+          badge: 'PROCESS',
+          preset: 'metrics',
+        },
+        {
+          id: 'p7-s3',
+          sectionCode: 'PAGE 07 // 03',
+          headline: 'WHAT MAKES US DIFFERENT?',
+          subheadline: 'CREATIVITY MEETS STRATEGY',
+          bullets: [
+            'Software-grade reliability applied to marketing & design',
+            'Available 24/7 with proactive communication & clear KPIs',
+            'Every pixel and rupee optimized for measurable brand equity',
+          ],
+          accentColor: '#7c5cff',
+          badge: 'THE EDGE',
+          preset: 'sn-emblem',
+        },
+        {
+          id: 'p7-s4',
+          sectionCode: 'PAGE 07 // 04',
+          headline: 'CONTACT & SOCIAL LINKS',
+          subheadline: 'LET’S BUILD & GROW TOGETHER',
+          bullets: [
+            'Email: partners@sargnexus.digital  |  Phone: +91 8763585769',
+            'Web: sargnexus.digital  ·  YouTube: @sargnexus',
+            'Instagram: @sargnexus.digital  ·  LinkedIn: SargNexus Digital',
+          ],
+          accentColor: '#11ff00',
+          badge: 'CONNECT NOW',
+          preset: 'contact',
+        },
+      ],
+    },
+  ],
+};
