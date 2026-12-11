@@ -12,6 +12,7 @@ interface HudControllerCallbacks {
   onEnterProject: (projectIndex?: number) => void;
   onPrevSlide: () => void;
   onNextSlide: () => void;
+  onJumpToSlide: (slideIndex: number) => void;
   onPrevProject: () => void;
   onNextProject: () => void;
 }
@@ -50,6 +51,12 @@ export class HudController {
   private readonly projectTitleEl = document.getElementById('project-title') as HTMLElement;
   private readonly projectInfoEl = document.getElementById('project-info') as HTMLElement;
   private readonly projectRolesEl = document.getElementById('project-roles') as HTMLUListElement;
+  private readonly slideRailPills = document.getElementById('slide-rail-pills') as HTMLElement;
+  private readonly videoStagePlayer = document.getElementById('video-stage-player') as HTMLElement;
+  private readonly videoStageLabel = document.getElementById('video-stage-label') as HTMLElement;
+  private readonly videoStageOpen = document.getElementById('video-stage-open') as HTMLAnchorElement;
+  private readonly videoStageLaunch = document.getElementById('video-stage-launch') as HTMLAnchorElement;
+  private readonly videoStageIframe = document.getElementById('video-stage-iframe') as HTMLIFrameElement;
 
   private readonly carouselCounterEl = document.getElementById('carousel-counter') as HTMLElement;
   private readonly carouselTitleEl = document.getElementById('carousel-title') as HTMLElement;
@@ -104,6 +111,10 @@ export class HudController {
 
   private isMenuOpen = false;
   private activeMenuId = 'landing';
+  private currentProject: ProjectEntry;
+  private currentSlideIndex = 0;
+  private currentMode: ExperienceMode = 'landing';
+  private activeDriveFileId = '';
   private factOffset = 0;
   private factIntervalId = 0;
   private tiltTargetX = 0;
@@ -115,6 +126,7 @@ export class HudController {
   constructor(config: SiteConfig, callbacks: HudControllerCallbacks) {
     this.config = config;
     this.callbacks = callbacks;
+    this.currentProject = config.projects[0];
     this.hydrateStaticConfig();
     this.buildMenu();
     this.bindEvents();
@@ -465,9 +477,13 @@ export class HudController {
   }
 
   public updateProject(project: ProjectEntry): void {
+    this.currentProject = project;
     this.projectTitleEl.textContent = project.title;
     this.projectInfoEl.textContent = project.info;
     this.carouselTitleEl.textContent = project.title;
+
+    this.buildSlidePills(project);
+    this.syncVideoStagePlayer();
 
     const projIdx = this.config.projects.findIndex((p) => p.slug === project.slug);
     const total = this.config.projects.length;
@@ -493,16 +509,72 @@ export class HudController {
   }
 
   public updateSlideCounter(slideIndex: number, totalSlides: number): void {
+    this.currentSlideIndex = slideIndex;
     const currentFormatted = String(slideIndex + 1).padStart(2, '0');
     const totalFormatted = String(totalSlides).padStart(2, '0');
     this.slideTotalEl.textContent = totalFormatted;
     scrambleElement(this.slideCurrentEl, currentFormatted, 220);
 
-    this.slidePrevBtn.disabled = slideIndex <= 0;
-    this.slideNextBtn.disabled = slideIndex >= totalSlides - 1;
+    const isCircular = totalSlides > 4;
+    this.slidePrevBtn.disabled = !isCircular && slideIndex <= 0;
+    this.slideNextBtn.disabled = !isCircular && slideIndex >= totalSlides - 1;
+
+    this.slideRailPills.querySelectorAll<HTMLButtonElement>('.slide-pills__btn').forEach((btn, idx) => {
+      btn.classList.toggle('is--active', idx === slideIndex);
+    });
+    this.syncVideoStagePlayer();
+  }
+
+  private buildSlidePills(project: ProjectEntry): void {
+    if (project.slides.length <= 4) {
+      this.slideRailPills.hidden = true;
+      this.slideRailPills.innerHTML = '';
+      return;
+    }
+
+    this.slideRailPills.hidden = false;
+    this.slideRailPills.innerHTML = '';
+    project.slides.forEach((slide, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `slide-pills__btn${idx === this.currentSlideIndex ? ' is--active' : ''}`;
+      btn.textContent = slide.driveFileId
+        ? `V${String(idx - 1).padStart(2, '0')}`
+        : `BRIEF ${String(idx + 1).padStart(2, '0')}`;
+      btn.title = slide.headline;
+      btn.addEventListener('click', () => this.callbacks.onJumpToSlide(idx));
+      this.slideRailPills.appendChild(btn);
+    });
+  }
+
+  private syncVideoStagePlayer(): void {
+    const activeSlide = this.currentProject?.slides[this.currentSlideIndex];
+    const shouldShow =
+      this.currentMode === 'project' &&
+      Boolean(activeSlide?.driveFileId && activeSlide?.driveViewUrl);
+
+    if (!shouldShow || !activeSlide?.driveFileId || !activeSlide.driveViewUrl) {
+      this.videoStagePlayer.hidden = true;
+      if (this.activeDriveFileId) {
+        this.activeDriveFileId = '';
+        this.videoStageIframe.src = 'about:blank';
+      }
+      return;
+    }
+
+    this.videoStagePlayer.hidden = false;
+    this.videoStageLabel.textContent = `${activeSlide.badge ?? 'VIDEO'} · ${activeSlide.videoFileName ?? 'CLIENT REEL'}`;
+    this.videoStageOpen.href = activeSlide.driveViewUrl;
+    this.videoStageLaunch.href = activeSlide.driveViewUrl;
+
+    if (this.activeDriveFileId !== activeSlide.driveFileId) {
+      this.activeDriveFileId = activeSlide.driveFileId;
+      this.videoStageIframe.src = `https://drive.google.com/file/d/${activeSlide.driveFileId}/preview?autoplay=1`;
+    }
   }
 
   public updateMode(mode: ExperienceMode): void {
+    this.currentMode = mode;
     document.body.classList.toggle('is--landing', mode === 'landing');
     document.body.classList.toggle('is--carousel', mode === 'carousel');
     document.body.classList.toggle('is--project', mode === 'project');
@@ -517,6 +589,8 @@ export class HudController {
     this.corridorHud.setAttribute('aria-hidden', String(mode !== 'corridor'));
     this.castleHud.setAttribute('aria-hidden', String(mode !== 'castle'));
     this.finaleHud.setAttribute('aria-hidden', String(mode !== 'finale'));
+
+    this.syncVideoStagePlayer();
 
     if (mode === 'castle') {
       this.refreshHourlyFact(false);

@@ -219,7 +219,13 @@ function drawVisualMotif(
 
     ctx.fillStyle = slide.accentColor;
     ctx.font = '700 12px monospace';
-    ctx.fillText('REC ● HD REEL / TESTIMONY BAY', vx + 16, vy + 24);
+    ctx.fillText(
+      slide.videoFileName
+        ? `LIVE REEL // ${slide.videoFileName}`
+        : 'REC ● HD VIDEO BAY',
+      vx + 16,
+      vy + 24,
+    );
 
     // Audio waveform + scrub timeline below
     for (let i = 0; i < 28; i++) {
@@ -231,9 +237,15 @@ function drawVisualMotif(
     ctx.fillRect(rx + 26, ry + 360, rw - 52, 10);
     ctx.fillStyle = slide.accentColor;
     ctx.fillRect(rx + 26, ry + 360, (rw - 52) * 0.58, 10);
-    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
     ctx.font = '600 11px monospace';
-    ctx.fillText('00:26 / 00:45 // READY FOR VIDEO & QUOTE', rx + 26, ry + 392);
+    ctx.fillText(
+      slide.driveViewUrl
+        ? 'ACTIVE SCREENING · CLICK PANEL OR ↗ TO OPEN IN NEW TAB'
+        : '00:26 / 00:45 // READY FOR VIDEO & QUOTE',
+      rx + 26,
+      ry + 392,
+    );
   } else if (slide.preset === 'feedback') {
     // Verified review cards
     [0, 1, 2].forEach((idx) => {
@@ -439,15 +451,25 @@ export function createCarouselCardTexture(
     ctx.font = '600 20px monospace';
     const afterInfoY = wrapText(ctx, project.info, 64, afterTitleY + 22, w - 160, 30);
 
-    // Key Highlights preview (top 3 slide headlines)
+    // Key Highlights preview (top highlights or briefing + video count)
     let py = Math.max(afterInfoY + 42, 415);
-    project.slides.slice(0, 4).forEach((s, i) => {
+    const previewItems =
+      project.slides.length > 4
+        ? [
+            { num: '01', text: project.slides[0].headline },
+            { num: '02', text: project.slides[1].headline },
+            { num: '03–13', text: `${project.slides.length - 2} LIVE CLIENT VIDEO REELS` },
+            { num: '↗', text: 'CLICK ANY REEL BAY TO PLAY OR OPEN IN NEW TAB' },
+          ]
+        : project.slides.map((s, i) => ({ num: `0${i + 1}`, text: s.headline }));
+
+    previewItems.forEach((item) => {
       ctx.fillStyle = project.accentColor;
       ctx.font = '700 18px monospace';
-      ctx.fillText(`0${i + 1}`, 64, py);
+      ctx.fillText(item.num, 64, py);
       ctx.fillStyle = '#ffffff';
       ctx.font = '700 20px monospace';
-      ctx.fillText(s.headline, 112, py);
+      ctx.fillText(item.text, 134, py);
       py += 46;
     });
 
@@ -572,7 +594,7 @@ export function createCarouselBackdropTexture(): THREE.CanvasTexture {
     '00:00:08 [page-02] capabilities :: social · web · meta/google ads',
     '00:00:12 [page-03] showcase :: motion · ugc · logos · websites',
     '00:00:15 [page-04] designs studio :: static · carousels · grids',
-    '00:00:18 [page-05] videos & testimonies :: reels · ugc · interviews',
+    '00:00:18 [page-05] videos :: 11 client reels · bespoke edits',
     '00:00:21 [page-06] client feedback :: testimonials & case results',
     '00:00:24 [page-07] why choose us :: contact & strategy',
   ];

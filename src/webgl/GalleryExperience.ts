@@ -118,6 +118,7 @@ export class GalleryExperience {
   private slideOffset = 0;
   private targetSlideOffset = 0;
   private currentSlideIdx = 0;
+  private isCylindricalRoom = false;
   private wheelSnapTimer: number | null = null;
 
   private pointerX = 0;
@@ -434,6 +435,11 @@ export class GalleryExperience {
 
     this.builtProjectIndex = this.activeProjectIndex;
     const project = this.projects[this.activeProjectIndex];
+    const count = project.slides.length;
+    this.isCylindricalRoom = count > 4;
+    this.baysGroup.position.set(0, 0, 0);
+    this.baysGroup.rotation.set(0, 0, 0);
+
     const wallTex = createSpotlightWallTexture();
     const backWallMat = new THREE.MeshBasicMaterial({ map: wallTex });
     const frameMat = new THREE.MeshStandardMaterial({
@@ -442,29 +448,62 @@ export class GalleryExperience {
       metalness: 0.4,
     });
 
+    const radius = this.isCylindricalRoom ? (count * PANEL_SPACING) / (Math.PI * 2) : 0;
+    if (this.isCylindricalRoom) {
+      this.baysGroup.position.set(0, 0, -2.38 - radius);
+
+      // Architectural top truss & glowing floor rim ring defining the 360° cylindrical drum
+      const ringMat = new THREE.MeshStandardMaterial({
+        color: '#1b1d26',
+        roughness: 0.35,
+        metalness: 0.7,
+      });
+      const topTruss = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.14, 10, 72), ringMat);
+      topTruss.rotation.x = Math.PI / 2;
+      topTruss.position.set(0, 3.12, 0);
+      this.baysGroup.add(topTruss);
+
+      const floorRim = new THREE.Mesh(
+        new THREE.TorusGeometry(radius + 0.08, 0.032, 8, 72),
+        new THREE.MeshBasicMaterial({ color: '#ff7b29', transparent: true, opacity: 0.22 }),
+      );
+      floorRim.rotation.x = Math.PI / 2;
+      floorRim.position.set(0, -2.32, 0);
+      this.baysGroup.add(floorRim);
+    }
+
+    const wallWidth = this.isCylindricalRoom ? PANEL_SPACING + 0.35 : PANEL_SPACING;
+    const zShift = this.isCylindricalRoom ? 2.38 : 0;
+
     project.slides.forEach((slide, idx) => {
       const bay = new THREE.Group();
-      bay.position.set(idx * PANEL_SPACING, 0, 0);
+      if (this.isCylindricalRoom) {
+        const angle = (idx / count) * Math.PI * 2;
+        bay.position.set(radius * Math.sin(angle), 0, radius * Math.cos(angle));
+        bay.rotation.y = angle;
+      } else {
+        bay.position.set(idx * PANEL_SPACING, 0, 0);
+      }
 
-      const wall = new THREE.Mesh(new THREE.PlaneGeometry(PANEL_SPACING, 6.2), backWallMat);
-      wall.position.set(0, 0.45, -2.55);
+      const wall = new THREE.Mesh(new THREE.PlaneGeometry(wallWidth, 6.2), backWallMat);
+      wall.position.set(0, 0.45, -2.55 + zShift);
       bay.add(wall);
 
       const pilaster = new THREE.Mesh(
         new THREE.BoxGeometry(0.36, 6.2, 0.45),
         new THREE.MeshStandardMaterial({ color: '#131317', roughness: 0.78 }),
       );
-      pilaster.position.set(-PANEL_SPACING * 0.5, 0.45, -2.35);
+      pilaster.position.set(-PANEL_SPACING * 0.5, 0.45, -2.35 + zShift);
       bay.add(pilaster);
 
       const tex = createSlideCanvasTexture(slide, this.logoImg);
       const artMat = new THREE.MeshBasicMaterial({ map: tex });
       const artwork = new THREE.Mesh(new THREE.PlaneGeometry(4.95, 2.78), artMat);
-      artwork.position.set(0, 0.22, -2.38);
+      artwork.position.set(0, 0.22, -2.38 + zShift);
       bay.add(artwork);
 
       const bezel = new THREE.Mesh(new THREE.BoxGeometry(5.07, 2.9, 0.08), frameMat);
-      bezel.position.set(0, 0.22, -2.44);
+      bezel.position.set(0, 0.22, -2.44 + zShift);
       bay.add(bezel);
 
       this.bays.push({
@@ -611,8 +650,27 @@ export class GalleryExperience {
 
   public stepSlide(delta: number): void {
     if (!this.isProjectOpen) return;
+    if (this.isCylindricalRoom) {
+      this.targetSlideOffset = Math.round(this.targetSlideOffset) + delta;
+      return;
+    }
     const maxIdx = this.bays.length - 1;
     this.targetSlideOffset = THREE.MathUtils.clamp(Math.round(this.targetSlideOffset) + delta, 0, maxIdx);
+  }
+
+  public jumpToSlide(index: number): void {
+    if (!this.isProjectOpen) return;
+    if (this.isCylindricalRoom) {
+      const n = this.bays.length;
+      const currentRound = Math.round(this.targetSlideOffset);
+      const currentMod = ((currentRound % n) + n) % n;
+      let diff = (((index - currentMod) % n) + n) % n;
+      if (diff > n / 2) diff -= n;
+      this.targetSlideOffset = currentRound + diff;
+      return;
+    }
+    const maxIdx = this.bays.length - 1;
+    this.targetSlideOffset = THREE.MathUtils.clamp(Math.round(index), 0, maxIdx);
   }
 
   public stepCarousel(delta: number): void {
@@ -726,26 +784,30 @@ export class GalleryExperience {
     if (this.isProjectOpen) {
       const maxSlide = this.bays.length - 1;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 0.65) {
-        this.targetSlideOffset = THREE.MathUtils.clamp(
-          this.targetSlideOffset + e.deltaX * 0.0028,
-          0,
-          maxSlide,
-        );
+        const nextOffset = this.targetSlideOffset + e.deltaX * 0.0028;
+        this.targetSlideOffset = this.isCylindricalRoom
+          ? nextOffset
+          : THREE.MathUtils.clamp(nextOffset, 0, maxSlide);
         if (this.wheelSnapTimer !== null) window.clearTimeout(this.wheelSnapTimer);
         this.wheelSnapTimer = window.setTimeout(() => {
-          this.targetSlideOffset = THREE.MathUtils.clamp(Math.round(this.targetSlideOffset), 0, maxSlide);
+          const rounded = Math.round(this.targetSlideOffset);
+          this.targetSlideOffset = this.isCylindricalRoom
+            ? rounded
+            : THREE.MathUtils.clamp(rounded, 0, maxSlide);
         }, 120);
       } else if (Math.abs(e.deltaY) > 55) {
         this.setMode('carousel');
       } else {
-        this.targetSlideOffset = THREE.MathUtils.clamp(
-          this.targetSlideOffset + e.deltaY * 0.0022,
-          0,
-          maxSlide,
-        );
+        const nextOffset = this.targetSlideOffset + e.deltaY * 0.0022;
+        this.targetSlideOffset = this.isCylindricalRoom
+          ? nextOffset
+          : THREE.MathUtils.clamp(nextOffset, 0, maxSlide);
         if (this.wheelSnapTimer !== null) window.clearTimeout(this.wheelSnapTimer);
         this.wheelSnapTimer = window.setTimeout(() => {
-          this.targetSlideOffset = THREE.MathUtils.clamp(Math.round(this.targetSlideOffset), 0, maxSlide);
+          const rounded = Math.round(this.targetSlideOffset);
+          this.targetSlideOffset = this.isCylindricalRoom
+            ? rounded
+            : THREE.MathUtils.clamp(rounded, 0, maxSlide);
         }, 120);
       }
       return;
@@ -787,8 +849,14 @@ export class GalleryExperience {
           hits.length > 0
             ? this.bays.findIndex((b) => b.artMesh === hits[0].object || b.wallMesh === hits[0].object)
             : -1;
+        const activeSlide = this.projects[this.activeProjectIndex]?.slides[this.currentSlideIdx];
+        const canOpenActiveDrive =
+          hitIdx === this.currentSlideIdx &&
+          hits.length > 0 &&
+          hits[0].object === this.bays[hitIdx]?.artMesh &&
+          Boolean(activeSlide?.driveViewUrl);
         this.renderer.domElement.style.cursor =
-          hitIdx >= 0 && hitIdx !== this.currentSlideIdx ? 'pointer' : 'grab';
+          (hitIdx >= 0 && hitIdx !== this.currentSlideIdx) || canOpenActiveDrive ? 'pointer' : 'grab';
       } else if (this.currentReportedMode === 'carousel') {
         const mouse = new THREE.Vector2(nx, -ny);
         this.mainCamera.updateMatrixWorld();
@@ -805,11 +873,10 @@ export class GalleryExperience {
     this.dragDeltaTotal += Math.abs(dx) + Math.abs(dy);
 
     if (this.isProjectOpen) {
-      this.targetSlideOffset = THREE.MathUtils.clamp(
-        this.targetSlideOffset - dx * 0.0036,
-        0,
-        this.bays.length - 1,
-      );
+      const nextOffset = this.targetSlideOffset - dx * 0.0036;
+      this.targetSlideOffset = this.isCylindricalRoom
+        ? nextOffset
+        : THREE.MathUtils.clamp(nextOffset, 0, this.bays.length - 1);
     } else {
       if (Math.abs(dy) > 1) {
         this.lastScrollDir = dy < 0 ? 1 : -1;
@@ -827,7 +894,7 @@ export class GalleryExperience {
 
   private handlePointerDown = (e: PointerEvent): void => {
     const target = e.target as HTMLElement | null;
-    if (target && target.closest('header, nav, button, a, aside')) return;
+    if (target && target.closest('header, nav, button, a, aside, iframe, .video-stage')) return;
     this.isDragging = true;
     this.dragStartX = e.clientX;
     this.dragStartY = e.clientY;
@@ -854,16 +921,22 @@ export class GalleryExperience {
           const hitObj = hits[0].object;
           const bayIdx = this.bays.findIndex((b) => b.artMesh === hitObj || b.wallMesh === hitObj);
           if (bayIdx >= 0) {
-            this.targetSlideOffset = bayIdx;
+            if (bayIdx !== this.currentSlideIdx) {
+              this.jumpToSlide(bayIdx);
+            } else {
+              const activeSlide = this.projects[this.activeProjectIndex]?.slides[bayIdx];
+              if (activeSlide?.driveViewUrl && hitObj === this.bays[bayIdx].artMesh) {
+                window.open(activeSlide.driveViewUrl, '_blank', 'noopener,noreferrer');
+              }
+            }
             return;
           }
         }
       }
-      this.targetSlideOffset = THREE.MathUtils.clamp(
-        Math.round(this.targetSlideOffset),
-        0,
-        this.bays.length - 1,
-      );
+      const rounded = Math.round(this.targetSlideOffset);
+      this.targetSlideOffset = this.isCylindricalRoom
+        ? rounded
+        : THREE.MathUtils.clamp(rounded, 0, this.bays.length - 1);
     } else {
       if (this.dragDeltaTotal < 12 && this.currentReportedMode === 'carousel') {
         this.mainCamera.updateMatrixWorld();
@@ -1043,15 +1116,28 @@ export class GalleryExperience {
 
       this.slideOffset += (this.targetSlideOffset - this.slideOffset) * fastLerp;
       const totalSlides = this.bays.length;
-      this.baysGroup.position.x = -this.slideOffset * PANEL_SPACING;
+      let activeIdx: number;
 
-      const activeIdx = THREE.MathUtils.clamp(Math.round(this.slideOffset), 0, totalSlides - 1);
+      if (this.isCylindricalRoom) {
+        this.baysGroup.rotation.y = -(this.slideOffset / totalSlides) * Math.PI * 2;
+        const rawRound = Math.round(this.slideOffset);
+        activeIdx = ((rawRound % totalSlides) + totalSlides) % totalSlides;
+      } else {
+        this.baysGroup.rotation.y = 0;
+        this.baysGroup.position.x = -this.slideOffset * PANEL_SPACING;
+        activeIdx = THREE.MathUtils.clamp(Math.round(this.slideOffset), 0, totalSlides - 1);
+      }
+
       if (activeIdx !== this.currentSlideIdx) {
         this.currentSlideIdx = activeIdx;
         this.onSlideChange(activeIdx, totalSlides);
       }
 
-      this.mainCamera.position.set(this.pointerX * 0.34, 0.18 - this.pointerY * 0.14, 6.2);
+      this.mainCamera.position.set(
+        this.pointerX * 0.34,
+        0.18 - this.pointerY * 0.14,
+        this.isCylindricalRoom ? 6.65 : 6.2,
+      );
       this.mainCamera.lookAt(this.pointerX * 0.16, 0.08 - this.pointerY * 0.1, -2.3);
 
       this.renderMainSceneTo(this.rtA);

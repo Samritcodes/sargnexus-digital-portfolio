@@ -1866,6 +1866,160 @@ body.is--carousel .carousel-hud {
   color: var(--color-white);
 }
 
+/* ---------------- 13-Slide Selector & Video Stage ---------------- */
+.slide-pills[hidden],
+.video-stage[hidden] {
+  display: none;
+}
+
+.slide-pills {
+  position: fixed;
+  top: 9.85rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  pointer-events: auto;
+}
+
+@media (min-width: 1024px) {
+  .slide-pills {
+    top: 5.25rem;
+    left: 2rem;
+    right: 2rem;
+    gap: 0.42rem;
+  }
+}
+
+.slide-pills__btn {
+  padding: 0.28rem 0.56rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(8, 10, 16, 0.78);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-doto);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.slide-pills__btn:hover {
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+.slide-pills__btn.is--active {
+  background: #ff7b29;
+  border-color: #ff7b29;
+  color: #050505;
+}
+
+.video-stage {
+  position: fixed;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 25rem);
+  z-index: 65;
+  pointer-events: auto;
+  background: rgba(6, 7, 11, 0.94);
+  border: 1px solid rgba(255, 123, 41, 0.55);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(255, 123, 41, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .video-stage {
+    left: auto;
+    right: clamp(3rem, 9vw, 8.5rem);
+    top: 46%;
+    transform: translateY(-50%);
+    width: min(36vw, 29rem);
+  }
+}
+
+.video-stage__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 123, 41, 0.08);
+}
+
+.video-stage__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-doto);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--color-white);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-stage__open {
+  flex-shrink: 0;
+  padding: 0.25rem 0.55rem;
+  background: var(--color-white);
+  color: var(--color-black);
+  text-decoration: none;
+  font-family: var(--font-doto);
+  font-size: 0.65rem;
+  font-weight: 800;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.video-stage__open:hover {
+  background: #ff7b29;
+  color: #050505;
+}
+
+.video-stage__frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #020305;
+}
+
+.video-stage__iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.video-stage__footer {
+  display: block;
+  padding: 0.42rem 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  text-align: center;
+  font-family: var(--font-doto);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.video-stage__footer:hover {
+  background: rgba(255, 123, 41, 0.18);
+  color: var(--color-white);
+}
+
 /* ---------------- Focus Visibility ---------------- */
 :focus-visible {
   outline: 2px solid var(--color-yellow);

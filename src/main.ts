@@ -37,6 +37,9 @@ function bootstrap(): void {
     onNextSlide: () => {
       experience.stepSlide(1);
     },
+    onJumpToSlide: (slideIndex: number) => {
+      experience.jumpToSlide(slideIndex);
+    },
     onPrevProject: () => {
       experience.stepCarousel(-1);
     },
