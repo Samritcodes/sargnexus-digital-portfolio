@@ -201,6 +201,24 @@
             </a>
           </div>
 
+          <div id="poster-stage-viewer" class="poster-stage" hidden>
+            <div class="poster-stage__header">
+              <span class="poster-stage__status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="poster-stage-label">POSTER 01 // 05</span>
+              </span>
+              <button type="button" id="poster-stage-expand" class="poster-stage__open">
+                &#x2922; FULL VIEW
+              </button>
+            </div>
+            <button type="button" id="poster-stage-thumb-btn" class="poster-stage__frame-btn" aria-label="Expand poster full view">
+              <img id="poster-stage-img" class="poster-stage__img" src="" alt="Client poster preview" />
+            </button>
+            <button type="button" id="poster-stage-open-btn" class="poster-stage__footer">
+              CLICK POSTER OR HERE TO VIEW FULL IMAGE &#x2922;
+            </button>
+          </div>
+
           <div class="project-hud__details">
             <div class="project-hud__col-info">
               <span class="hud-label">OVERVIEW</span>
@@ -391,20 +409,42 @@
         </button>
       </aside>
 
-      <!-- Contact / Info Modal -->
-      <aside id="info-modal" class="info-modal" hidden aria-modal="true" role="dialog">
-        <div class="info-modal__box">
-          <div class="info-modal__header">
-            <span id="info-modal-eyebrow" class="hud-label">SARGNEXUS DIGITAL // SYSTEM</span>
-            <button type="button" id="info-modal-close" class="info-modal__close" data-scramble-text>
-              CLOSE - X
-            </button>
-          </div>
-          <h2 id="info-modal-title" class="info-modal__title">CONTACT</h2>
-          <div id="info-modal-body" class="info-modal__body"></div>
-        </div>
-      </aside>
     </main>
+
+    <!-- In-App Full-Resolution Poster Lightbox -->
+    <aside id="poster-lightbox" class="poster-lightbox" hidden aria-modal="true" role="dialog" aria-label="Full Poster Viewer">
+      <div class="poster-lightbox__panel">
+        <div class="poster-lightbox__bar">
+          <span id="poster-lightbox-meta" class="poster-lightbox__meta">POSTER 01 // 05</span>
+          <div class="poster-lightbox__actions">
+            <button type="button" id="poster-lb-prev" class="poster-lightbox__nav" aria-label="Previous poster">&lt; PREV</button>
+            <button type="button" id="poster-lb-next" class="poster-lightbox__nav" aria-label="Next poster">NEXT &gt;</button>
+            <button type="button" id="poster-lb-close" class="poster-lightbox__close">CLOSE - X</button>
+          </div>
+        </div>
+        <div class="poster-lightbox__media">
+          <img id="poster-lightbox-img" class="poster-lightbox__img" src="" alt="Full resolution client poster" />
+        </div>
+        <div class="poster-lightbox__caption">
+          <span id="poster-lightbox-title" class="poster-lightbox__title"></span>
+          <span id="poster-lightbox-sub" class="poster-lightbox__sub"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contact / Info Modal -->
+    <aside id="info-modal" class="info-modal" hidden aria-modal="true" role="dialog">
+      <div class="info-modal__box">
+        <div class="info-modal__header">
+          <span id="info-modal-eyebrow" class="hud-label">SARGNEXUS DIGITAL // SYSTEM</span>
+          <button type="button" id="info-modal-close" class="info-modal__close" data-scramble-text>
+            CLOSE - X
+          </button>
+        </div>
+        <h2 id="info-modal-title" class="info-modal__title">CONTACT</h2>
+        <div id="info-modal-body" class="info-modal__body"></div>
+      </div>
+    </aside>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

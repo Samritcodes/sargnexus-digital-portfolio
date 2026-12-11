@@ -231,7 +231,7 @@ body.is--castle .pointer-light-aura {
   position: fixed;
   top: 1.25rem;
   left: 0;
-  z-index: 999;
+  z-index: 1005;
   width: 100%;
   color: var(--color-white);
   text-transform: uppercase;
@@ -382,6 +382,9 @@ body.is--menu-open .talk-link {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
+  padding: 0.55rem 0.7rem;
+  margin: -0.55rem -0.7rem;
+  min-height: 2.35rem;
 }
 
 .menu-toggle__icon {
@@ -472,7 +475,19 @@ body.is--menu-open .menu-backdrop {
 
 body.is--menu-open .site-menu {
   opacity: 1;
+  pointer-events: none;
+}
+
+body.is--menu-open .site-menu__panel,
+body.is--menu-open .site-menu__footer {
   pointer-events: auto;
+}
+
+body.is--menu-open .video-stage,
+body.is--menu-open .poster-stage {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .site-menu__container {
@@ -482,7 +497,10 @@ body.is--menu-open .site-menu {
 
 .site-menu__panel {
   width: 100%;
-  padding-top: 1.875rem;
+  padding-top: 1.25rem;
+  max-height: calc(100dvh - 7.5rem);
+  overflow-y: auto;
+  touch-action: pan-y;
 }
 
 @media (min-width: 1024px) {
@@ -1868,7 +1886,9 @@ body.is--carousel .carousel-hud {
 
 /* ---------------- 13-Slide Selector & Video Stage ---------------- */
 .slide-pills[hidden],
-.video-stage[hidden] {
+.video-stage[hidden],
+.poster-stage[hidden],
+.poster-lightbox[hidden] {
   display: none;
 }
 
@@ -2018,6 +2038,226 @@ body.is--carousel .carousel-hud {
 .video-stage__footer:hover {
   background: rgba(255, 123, 41, 0.18);
   color: var(--color-white);
+}
+
+/* ---------------- Mini Poster Viewer & In-App Lightbox ---------------- */
+.poster-stage {
+  position: fixed;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(88vw, 22rem);
+  z-index: 65;
+  pointer-events: auto;
+  background: rgba(6, 7, 11, 0.94);
+  border: 1px solid rgba(0, 229, 255, 0.55);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(0, 229, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .poster-stage {
+    left: auto;
+    right: clamp(3rem, 9vw, 8.5rem);
+    top: 47%;
+    transform: translateY(-50%);
+    width: min(29vw, 23.5rem);
+  }
+}
+
+.poster-stage__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 229, 255, 0.08);
+}
+
+.poster-stage__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-doto);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--color-white);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.poster-stage__open {
+  flex-shrink: 0;
+  padding: 0.28rem 0.58rem;
+  background: var(--color-white);
+  color: var(--color-black);
+  border: 0;
+  font-family: var(--font-doto);
+  font-size: 0.65rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.poster-stage__open:hover {
+  background: #00e5ff;
+  color: #050505;
+}
+
+.poster-stage__frame-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.5rem;
+  background: #030407;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.poster-stage__img {
+  width: 100%;
+  max-height: 18rem;
+  object-fit: contain;
+  display: block;
+}
+
+.poster-stage__footer {
+  width: 100%;
+  padding: 0.44rem 0.7rem;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+  font-family: var(--font-doto);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.poster-stage__footer:hover {
+  background: rgba(0, 229, 255, 0.18);
+  color: var(--color-white);
+}
+
+.poster-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(4, 6, 10, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.poster-lightbox__panel {
+  width: min(94vw, 56rem);
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  background: #080a0f;
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+}
+
+.poster-lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 229, 255, 0.08);
+}
+
+.poster-lightbox__meta {
+  font-family: var(--font-doto);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #00e5ff;
+}
+
+.poster-lightbox__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.poster-lightbox__nav,
+.poster-lightbox__close {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-white);
+  font-family: var(--font-doto);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.poster-lightbox__nav:hover {
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+.poster-lightbox__close {
+  background: var(--color-white);
+  color: var(--color-black);
+  border-color: var(--color-white);
+}
+
+.poster-lightbox__close:hover {
+  background: #00e5ff;
+  border-color: #00e5ff;
+}
+
+.poster-lightbox__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem;
+  background: #030407;
+  overflow: hidden;
+}
+
+.poster-lightbox__img {
+  max-width: 100%;
+  max-height: 74dvh;
+  object-fit: contain;
+  display: block;
+}
+
+.poster-lightbox__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.poster-lightbox__title {
+  font-family: var(--font-offbit);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--color-white);
+}
+
+.poster-lightbox__sub {
+  font-family: var(--font-doto);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.65);
 }
 
 /* ---------------- Focus Visibility ---------------- */

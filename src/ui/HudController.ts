@@ -57,6 +57,20 @@ export class HudController {
   private readonly videoStageOpen = document.getElementById('video-stage-open') as HTMLAnchorElement;
   private readonly videoStageLaunch = document.getElementById('video-stage-launch') as HTMLAnchorElement;
   private readonly videoStageIframe = document.getElementById('video-stage-iframe') as HTMLIFrameElement;
+  private readonly posterStageViewer = document.getElementById('poster-stage-viewer') as HTMLElement;
+  private readonly posterStageLabel = document.getElementById('poster-stage-label') as HTMLElement;
+  private readonly posterStageExpand = document.getElementById('poster-stage-expand') as HTMLButtonElement;
+  private readonly posterStageThumbBtn = document.getElementById('poster-stage-thumb-btn') as HTMLButtonElement;
+  private readonly posterStageImg = document.getElementById('poster-stage-img') as HTMLImageElement;
+  private readonly posterStageOpenBtn = document.getElementById('poster-stage-open-btn') as HTMLButtonElement;
+  private readonly posterLightbox = document.getElementById('poster-lightbox') as HTMLElement;
+  private readonly posterLbMeta = document.getElementById('poster-lightbox-meta') as HTMLElement;
+  private readonly posterLbImg = document.getElementById('poster-lightbox-img') as HTMLImageElement;
+  private readonly posterLbTitle = document.getElementById('poster-lightbox-title') as HTMLElement;
+  private readonly posterLbSub = document.getElementById('poster-lightbox-sub') as HTMLElement;
+  private readonly posterLbPrev = document.getElementById('poster-lb-prev') as HTMLButtonElement;
+  private readonly posterLbNext = document.getElementById('poster-lb-next') as HTMLButtonElement;
+  private readonly posterLbClose = document.getElementById('poster-lb-close') as HTMLButtonElement;
 
   private readonly carouselCounterEl = document.getElementById('carousel-counter') as HTMLElement;
   private readonly carouselTitleEl = document.getElementById('carousel-title') as HTMLElement;
@@ -256,6 +270,9 @@ export class HudController {
   private bindEvents(): void {
     this.menuToggle.addEventListener('click', () => this.toggleMenu());
     this.menuBackdrop.addEventListener('click', () => this.toggleMenu(false));
+    this.siteMenu.addEventListener('click', (e) => {
+      if (e.target === this.siteMenu) this.toggleMenu(false);
+    });
     this.landingEnterBtn.addEventListener('click', () => this.callbacks.onExplorePortfolio());
     this.closeProjectBtn.addEventListener('click', () => this.callbacks.onCloseProject());
     this.carouselEnterBtn.addEventListener('click', () => this.callbacks.onEnterProject());
@@ -315,6 +332,16 @@ export class HudController {
       if (e.target === this.infoModal) this.closeModal();
     });
 
+    this.posterStageExpand.addEventListener('click', () => this.openPosterLightbox());
+    this.posterStageThumbBtn.addEventListener('click', () => this.openPosterLightbox());
+    this.posterStageOpenBtn.addEventListener('click', () => this.openPosterLightbox());
+    this.posterLbClose.addEventListener('click', () => this.closePosterLightbox());
+    this.posterLbPrev.addEventListener('click', () => this.callbacks.onPrevSlide());
+    this.posterLbNext.addEventListener('click', () => this.callbacks.onNextSlide());
+    this.posterLightbox.addEventListener('click', (e) => {
+      if (e.target === this.posterLightbox) this.closePosterLightbox();
+    });
+
     window.addEventListener('pointermove', (e) => {
       this.tiltTargetX = (e.clientX / window.innerWidth) * 2 - 1;
       this.tiltTargetY = (e.clientY / window.innerHeight) * 2 - 1;
@@ -322,7 +349,9 @@ export class HudController {
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (!this.infoModal.hidden) {
+        if (!this.posterLightbox.hidden) {
+          this.closePosterLightbox();
+        } else if (!this.infoModal.hidden) {
           this.closeModal();
         } else if (this.isMenuOpen) {
           this.toggleMenu(false);
@@ -540,7 +569,9 @@ export class HudController {
       btn.className = `slide-pills__btn${idx === this.currentSlideIndex ? ' is--active' : ''}`;
       btn.textContent = slide.driveFileId
         ? `V${String(idx - 1).padStart(2, '0')}`
-        : `BRIEF ${String(idx + 1).padStart(2, '0')}`;
+        : slide.posterUrl
+          ? `POSTER ${String(idx + 1).padStart(2, '0')}`
+          : `BRIEF ${String(idx + 1).padStart(2, '0')}`;
       btn.title = slide.headline;
       btn.addEventListener('click', () => this.callbacks.onJumpToSlide(idx));
       this.slideRailPills.appendChild(btn);
@@ -549,28 +580,63 @@ export class HudController {
 
   private syncVideoStagePlayer(): void {
     const activeSlide = this.currentProject?.slides[this.currentSlideIndex];
-    const shouldShow =
+    const showVideo =
       this.currentMode === 'project' &&
       Boolean(activeSlide?.driveFileId && activeSlide?.driveViewUrl);
 
-    if (!shouldShow || !activeSlide?.driveFileId || !activeSlide.driveViewUrl) {
+    if (!showVideo || !activeSlide?.driveFileId || !activeSlide.driveViewUrl) {
       this.videoStagePlayer.hidden = true;
       if (this.activeDriveFileId) {
         this.activeDriveFileId = '';
         this.videoStageIframe.src = 'about:blank';
       }
-      return;
+    } else {
+      this.videoStagePlayer.hidden = false;
+      this.videoStageLabel.textContent = `${activeSlide.badge ?? 'VIDEO'} · ${activeSlide.videoFileName ?? 'CLIENT REEL'}`;
+      this.videoStageOpen.href = activeSlide.driveViewUrl;
+      this.videoStageLaunch.href = activeSlide.driveViewUrl;
+
+      if (this.activeDriveFileId !== activeSlide.driveFileId) {
+        this.activeDriveFileId = activeSlide.driveFileId;
+        this.videoStageIframe.src = `https://drive.google.com/file/d/${activeSlide.driveFileId}/preview?autoplay=1`;
+      }
     }
 
-    this.videoStagePlayer.hidden = false;
-    this.videoStageLabel.textContent = `${activeSlide.badge ?? 'VIDEO'} · ${activeSlide.videoFileName ?? 'CLIENT REEL'}`;
-    this.videoStageOpen.href = activeSlide.driveViewUrl;
-    this.videoStageLaunch.href = activeSlide.driveViewUrl;
-
-    if (this.activeDriveFileId !== activeSlide.driveFileId) {
-      this.activeDriveFileId = activeSlide.driveFileId;
-      this.videoStageIframe.src = `https://drive.google.com/file/d/${activeSlide.driveFileId}/preview?autoplay=1`;
+    const showPoster = this.currentMode === 'project' && Boolean(activeSlide?.posterUrl);
+    if (!showPoster || !activeSlide?.posterUrl) {
+      this.posterStageViewer.hidden = true;
+      if (this.currentMode !== 'project') this.closePosterLightbox();
+    } else {
+      this.posterStageViewer.hidden = false;
+      this.posterStageLabel.textContent = `${activeSlide.badge ?? 'POSTER'} · PURESPACE STUDIO`;
+      this.posterStageImg.src = activeSlide.posterUrl;
+      this.posterStageImg.alt = activeSlide.headline;
+      if (!this.posterLightbox.hidden) {
+        this.syncLightboxSlide(activeSlide);
+      }
     }
+  }
+
+  private syncLightboxSlide(slide: ProjectEntry['slides'][number]): void {
+    if (!slide.posterUrl) return;
+    this.posterLbMeta.textContent = `${slide.badge ?? slide.sectionCode} · ${slide.headline}`;
+    this.posterLbImg.src = slide.posterUrl;
+    this.posterLbImg.alt = slide.headline;
+    this.posterLbTitle.textContent = slide.headline;
+    this.posterLbSub.textContent = slide.subheadline;
+  }
+
+  public openPosterLightbox(): void {
+    const activeSlide = this.currentProject?.slides[this.currentSlideIndex];
+    if (!activeSlide?.posterUrl) return;
+    this.syncLightboxSlide(activeSlide);
+    this.posterLightbox.hidden = false;
+    document.body.classList.add('is--lightbox-open');
+  }
+
+  public closePosterLightbox(): void {
+    this.posterLightbox.hidden = true;
+    document.body.classList.remove('is--lightbox-open');
   }
 
   public updateMode(mode: ExperienceMode): void {

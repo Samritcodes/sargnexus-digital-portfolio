@@ -69,6 +69,9 @@ function bootstrap(): void {
     onTimelineChange: (progress) => {
       hud.updateTimelineProgress(progress);
     },
+    onOpenPoster: () => {
+      hud.openPosterLightbox();
+    },
     onReady: () => {
       hud.hidePreloader();
     },

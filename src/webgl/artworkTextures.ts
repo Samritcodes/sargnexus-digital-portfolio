@@ -46,6 +46,7 @@ function drawVisualMotif(
   w: number,
   h: number,
   logoImg: HTMLImageElement | null,
+  posterImg: HTMLImageElement | null = null,
 ): void {
   const rx = 740;
   const ry = 138;
@@ -170,26 +171,56 @@ function drawVisualMotif(
       ctx.fillRect(rx + 42 + t * 44, ty, 190 - t * 25, 14);
     });
   } else if (slide.preset === 'design-board') {
-    // 2x2 Design & Social Artboard Slots (ready for static posts, carousels, grids & logos)
-    const slots = [
-      { x: 24, y: 24, w: 204, h: 196, label: '01 // 4:5 DESIGN SLOT' },
-      { x: 242, y: 24, w: 200, h: 196, label: '02 // CAROUSEL FRAME' },
-      { x: 24, y: 234, w: 204, h: 170, label: '03 // CONNECTING GRID' },
-      { x: 242, y: 234, w: 200, h: 170, label: '04 // BRAND VISUAL' },
-    ];
-    slots.forEach((slot, idx) => {
-      ctx.fillStyle = idx % 2 === 0 ? `${slide.accentColor}1c` : 'rgba(255,255,255,0.04)';
-      ctx.fillRect(rx + slot.x, ry + slot.y, slot.w, slot.h);
-      ctx.strokeStyle = idx === 0 ? slide.accentColor : 'rgba(255,255,255,0.22)';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(rx + slot.x, ry + slot.y, slot.w, slot.h);
+    if (posterImg && posterImg.complete && posterImg.naturalWidth > 0) {
+      // Crisp 4:5 portrait gallery frame mounted neatly inside the exhibition bay
+      const boxX = rx + 18;
+      const boxY = 74;
+      const boxW = rw - 36;
+      const boxH = 568;
+      ctx.fillStyle = '#090c12';
+      ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.strokeStyle = slide.accentColor;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(boxX, boxY, boxW, boxH);
 
-      // Corner crosshair ticks
+      const pad = 16;
+      const footerH = 32;
+      const availW = boxW - pad * 2;
+      const availH = boxH - pad * 2 - footerH;
+      const scale = Math.min(availW / posterImg.naturalWidth, availH / posterImg.naturalHeight);
+      const drawW = posterImg.naturalWidth * scale;
+      const drawH = posterImg.naturalHeight * scale;
+      const drawX = boxX + (boxW - drawW) * 0.5;
+      const drawY = boxY + pad + (availH - drawH) * 0.5;
+
+      ctx.drawImage(posterImg, drawX, drawY, drawW, drawH);
+
       ctx.fillStyle = slide.accentColor;
-      ctx.fillRect(rx + slot.x + 12, ry + slot.y + 14, 18, 4);
-      ctx.font = '700 11px monospace';
-      ctx.fillText(slot.label, rx + slot.x + 12, ry + slot.y + slot.h - 14);
-    });
+      ctx.font = '700 12px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('CLICK POSTER PANEL TO EXPAND FULL VIEW ⤢', boxX + boxW * 0.5, boxY + boxH - 12);
+      ctx.textAlign = 'left';
+    } else {
+      // Fallback 2x2 Design & Social Artboard Slots
+      const slots = [
+        { x: 24, y: 24, w: 204, h: 196, label: '01 // 4:5 DESIGN SLOT' },
+        { x: 242, y: 24, w: 200, h: 196, label: '02 // CAROUSEL FRAME' },
+        { x: 24, y: 234, w: 204, h: 170, label: '03 // CONNECTING GRID' },
+        { x: 242, y: 234, w: 200, h: 170, label: '04 // BRAND VISUAL' },
+      ];
+      slots.forEach((slot, idx) => {
+        ctx.fillStyle = idx % 2 === 0 ? `${slide.accentColor}1c` : 'rgba(255,255,255,0.04)';
+        ctx.fillRect(rx + slot.x, ry + slot.y, slot.w, slot.h);
+        ctx.strokeStyle = idx === 0 ? slide.accentColor : 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(rx + slot.x, ry + slot.y, slot.w, slot.h);
+
+        ctx.fillStyle = slide.accentColor;
+        ctx.fillRect(rx + slot.x + 12, ry + slot.y + 14, 18, 4);
+        ctx.font = '700 11px monospace';
+        ctx.fillText(slot.label, rx + slot.x + 12, ry + slot.y + slot.h - 14);
+      });
+    }
   } else if (slide.preset === 'video-reel') {
     // Main 16:9 / 9:16 Video & Testimony Screening Frame
     const vx = rx + 24;
@@ -301,6 +332,13 @@ export function createSlideCanvasTexture(
   canvas.height = 720;
   const ctx = canvas.getContext('2d')!;
 
+  let posterImg: HTMLImageElement | null = null;
+  if (slide.posterUrl) {
+    posterImg = new Image();
+    posterImg.crossOrigin = 'anonymous';
+    posterImg.src = slide.posterUrl;
+  }
+
   const drawFrame = () => {
     const w = canvas.width;
     const h = canvas.height;
@@ -364,7 +402,7 @@ export function createSlideCanvasTexture(
     });
 
     // Right-hand structured visual diagram
-    drawVisualMotif(ctx, slide, w, h, logoImg);
+    drawVisualMotif(ctx, slide, w, h, logoImg, posterImg);
 
     // Bottom footer strip
     ctx.fillStyle = 'rgba(255,255,255,0.35)';
@@ -381,6 +419,13 @@ export function createSlideCanvasTexture(
 
   if (logoImg && !logoImg.complete) {
     logoImg.addEventListener('load', () => {
+      drawFrame();
+      tex.needsUpdate = true;
+    });
+  }
+
+  if (posterImg) {
+    posterImg.addEventListener('load', () => {
       drawFrame();
       tex.needsUpdate = true;
     });
@@ -454,14 +499,21 @@ export function createCarouselCardTexture(
     // Key Highlights preview (top highlights or briefing + video count)
     let py = Math.max(afterInfoY + 42, 415);
     const previewItems =
-      project.slides.length > 4
+      project.slides.length > 5
         ? [
             { num: '01', text: project.slides[0].headline },
             { num: '02', text: project.slides[1].headline },
             { num: '03–13', text: `${project.slides.length - 2} LIVE CLIENT VIDEO REELS` },
             { num: '↗', text: 'CLICK ANY REEL BAY TO PLAY OR OPEN IN NEW TAB' },
           ]
-        : project.slides.map((s, i) => ({ num: `0${i + 1}`, text: s.headline }));
+        : project.slides.length === 5
+          ? [
+              { num: '01', text: project.slides[0].headline },
+              { num: '02', text: project.slides[1].headline },
+              { num: '03', text: project.slides[2].headline },
+              { num: '04–05', text: 'TIMES OF BHUBANESWAR & LIVING DIORAMA' },
+            ]
+          : project.slides.map((s, i) => ({ num: `0${i + 1}`, text: s.headline }));
 
     previewItems.forEach((item) => {
       ctx.fillStyle = project.accentColor;
