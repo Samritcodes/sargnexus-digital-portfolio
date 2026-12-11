@@ -2265,3 +2265,702 @@ body.is--carousel .carousel-hud {
   outline: 2px solid var(--color-yellow);
   outline-offset: 2px;
 }
+
+/* ---------------- Responsive layout adjustments ----------------
+   These overrides intentionally change layout and sizing only. */
+
+@media (max-width: 1023px) {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  img,
+  video,
+  iframe,
+  canvas {
+    max-width: 100%;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .site-header {
+    top: max(0.75rem, env(safe-area-inset-top));
+  }
+
+  .brand-logo {
+    height: clamp(1.65rem, 5vw, 2.15rem);
+  }
+
+  .close-button {
+    top: calc(3.4rem + env(safe-area-inset-top));
+  }
+
+  .landing-hud {
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .landing-hud__inner {
+    width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding-top: calc(5.2rem + env(safe-area-inset-top));
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
+
+  .landing-hud__hero {
+    width: 100%;
+    max-width: 44rem;
+    gap: clamp(0.7rem, 2.2vw, 1.1rem);
+  }
+
+  .landing-hud__title {
+    font-size: clamp(1.75rem, 5.8vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+
+  .landing-hud__subtitle {
+    max-width: 42rem;
+    font-size: clamp(0.72rem, 1.55vw, 0.875rem);
+  }
+
+  .landing-hud__pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .landing-pillar {
+    min-width: 0;
+    padding: 0.65rem;
+  }
+
+  .landing-hud__cta-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .landing-hud__hint {
+    max-width: 100%;
+    line-height: 1.5;
+  }
+
+  .project-hud__panel {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding-top: calc(5.1rem + env(safe-area-inset-top));
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    gap: 1rem;
+  }
+
+  .project-hud__title {
+    font-size: clamp(1.45rem, 4.5vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .project-hud__details {
+    margin-top: 1rem;
+    gap: 1rem;
+  }
+
+  .project-hud__info,
+  .project-hud__roles {
+    overflow-wrap: anywhere;
+  }
+
+  .slide-pills {
+    top: calc(8.7rem + env(safe-area-inset-top));
+    max-height: 5.2rem;
+    overflow-y: auto;
+    padding: 0.15rem;
+    touch-action: pan-y;
+  }
+
+  .slide-pills__btn {
+    font-size: clamp(0.58rem, 1.4vw, 0.68rem);
+  }
+
+  .video-stage,
+  .poster-stage {
+    top: 53%;
+    width: min(86vw, 26rem);
+    max-height: calc(100dvh - 12rem);
+  }
+
+  .video-stage__frame-wrap {
+    max-height: 48dvh;
+  }
+
+  .poster-stage__img {
+    max-height: min(43dvh, 18rem);
+  }
+
+  .carousel-hud__bottom {
+    padding-top: 2rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .carousel-hud__inner {
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .carousel-hud__meta {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .carousel-hud__title {
+    font-size: clamp(1.15rem, 4vw, 1.65rem);
+    overflow-wrap: anywhere;
+  }
+
+  .carousel-hud__controls {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .carousel-hud__hint {
+    line-height: 1.45;
+  }
+
+  .ending-hud,
+  .castle-hud {
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .ending-hud__inner {
+    width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding-top: 5.25rem;
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    gap: 1rem;
+  }
+
+  .ending-hud__left {
+    width: 100%;
+    max-width: none;
+  }
+
+  .ending-hud__right {
+    width: 100%;
+    max-width: none;
+  }
+
+  .ending-hud__headline {
+    font-size: clamp(1.15rem, 3.7vw, 1.65rem);
+    overflow-wrap: anywhere;
+  }
+
+  .ending-hud__actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .ending-hud__btn {
+    min-height: 2.5rem;
+  }
+
+  .finale-hud {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding: calc(4.5rem + env(safe-area-inset-top)) 0 calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  .finale-hud__center {
+    max-width: 36rem;
+    padding-inline: 1.25rem;
+    gap: 1rem;
+  }
+
+  .finale-cta-box {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .finale-cta-btn {
+    max-width: 100%;
+    gap: 0.65rem;
+  }
+
+  .finale-cta-title {
+    font-size: clamp(1.2rem, 4.5vw, 1.8rem);
+    overflow-wrap: anywhere;
+  }
+
+  .finale-footer {
+    bottom: max(0.65rem, env(safe-area-inset-bottom));
+  }
+
+  .finale-footer__inner,
+  .site-menu__footer-inner {
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem 0.75rem;
+    font-size: clamp(0.48rem, 1.25vw, 0.62rem);
+  }
+
+  .finale-footer__inner .site-menu__copyright,
+  .site-menu__footer-inner .site-menu__copyright {
+    display: none;
+  }
+
+  .finale-footer__right {
+    gap: 0.45rem;
+  }
+
+  .site-menu {
+    padding-top: calc(4.5rem + env(safe-area-inset-top));
+  }
+
+  .site-menu__container {
+    justify-content: flex-end;
+  }
+
+  .site-menu__panel {
+    width: min(100%, 24rem);
+    max-height: calc(100dvh - 8rem);
+    padding: 0.75rem 0;
+    overflow-y: auto;
+    touch-action: pan-y;
+  }
+
+  .site-menu__footer {
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .info-modal {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .info-modal__box {
+    margin-block: auto;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: clamp(1rem, 4vw, 1.5rem);
+  }
+
+  .poster-lightbox {
+    padding: max(0.5rem, env(safe-area-inset-top)) 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .poster-lightbox__panel {
+    width: 100%;
+    max-height: 100%;
+    min-height: 0;
+  }
+
+  .poster-lightbox__bar {
+    flex-wrap: wrap;
+    padding: 0.55rem;
+  }
+
+  .poster-lightbox__actions {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .poster-lightbox__nav,
+  .poster-lightbox__close {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.62rem;
+  }
+
+  .poster-lightbox__media {
+    min-height: 0;
+    flex: 1 1 auto;
+    padding: 0.5rem;
+  }
+
+  .poster-lightbox__img {
+    max-height: 62dvh;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 16px;
+  }
+
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .site-header__inner {
+    font-size: 0.72rem;
+  }
+
+  .site-header__actions {
+    gap: 0.85rem;
+  }
+
+  .talk-link {
+    gap: 0.25rem;
+  }
+
+  .menu-toggle {
+    min-height: 2.5rem;
+    padding-inline: 0.35rem;
+  }
+
+  .landing-hud__inner {
+    padding-top: calc(5.5rem + env(safe-area-inset-top));
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  .landing-hud__title {
+    font-size: clamp(1.65rem, 8vw, 2.5rem);
+    line-height: 1.02;
+  }
+
+  .landing-hud__eyebrow-row {
+    align-items: flex-start;
+  }
+
+  .hud-label {
+    font-size: 0.68rem;
+    line-height: 1.45;
+  }
+
+  .landing-hud__pillars {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+
+  .landing-pillar {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .landing-pillar__title {
+    font-size: 0.82rem;
+  }
+
+  .landing-pillar__sub {
+    font-size: 0.62rem;
+  }
+
+  .landing-hud__cta {
+    min-height: 2.65rem;
+    padding-inline: 0.8rem;
+  }
+
+  .project-hud__panel {
+    padding-inline: 1rem;
+    padding-top: calc(5.35rem + env(safe-area-inset-top));
+  }
+
+  .project-hud__top-row {
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .project-hud__title {
+    font-size: clamp(1.35rem, 7vw, 1.8rem);
+  }
+
+  .project-hud__details {
+    gap: 0.85rem;
+  }
+
+  .project-hud__info,
+  .project-hud__roles {
+    font-size: 0.72rem;
+  }
+
+  .slide-pills {
+    top: calc(8.8rem + env(safe-area-inset-top));
+    left: 0.75rem;
+    right: 0.75rem;
+    max-height: 4.5rem;
+  }
+
+  .video-stage,
+  .poster-stage {
+    top: 55%;
+    width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 13rem);
+  }
+
+  .video-stage__header,
+  .poster-stage__header {
+    padding: 0.4rem 0.5rem;
+  }
+
+  .video-stage__status,
+  .poster-stage__status {
+    font-size: 0.58rem;
+  }
+
+  .video-stage__open,
+  .poster-stage__open {
+    font-size: 0.58rem;
+    padding: 0.3rem 0.4rem;
+  }
+
+  .carousel-hud__bottom {
+    padding-top: 1.5rem;
+  }
+
+  .carousel-hud__title {
+    font-size: clamp(1.05rem, 6vw, 1.4rem);
+  }
+
+  .carousel-hud__eyebrow-row {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.65rem;
+  }
+
+  .carousel-hud__step,
+  .carousel-hud__enter {
+    min-height: 2.55rem;
+    padding-inline: 0.65rem;
+  }
+
+  .ending-hud__inner {
+    padding-inline: 1rem;
+    padding-top: calc(5.25rem + env(safe-area-inset-top));
+    gap: 0.85rem;
+  }
+
+  .ending-hud__left {
+    gap: 0.65rem;
+  }
+
+  .ending-hud__headline {
+    font-size: clamp(1.05rem, 5.6vw, 1.4rem);
+  }
+
+  .ending-hud__bio,
+  .ending-fact__text {
+    font-size: 0.72rem;
+  }
+
+  .ending-fact {
+    padding: 0.7rem;
+  }
+
+  .ending-hud__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .ending-hud__btn {
+    justify-content: center;
+    min-width: 0;
+    padding: 0.55rem 0.4rem;
+    font-size: 0.62rem;
+  }
+
+  .finale-hud {
+    padding-top: calc(4.75rem + env(safe-area-inset-top));
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  .finale-hud__center {
+    padding-inline: 1rem;
+  }
+
+  .finale-cta-box {
+    padding: 1.25rem 0.9rem;
+  }
+
+  .finale-cta-btn {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .finale-cta-arrow {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .finale-socials {
+    gap: 0.65rem 1rem;
+  }
+
+  .finale-socials a {
+    font-size: 0.7rem;
+  }
+
+  .finale-footer__inner,
+  .site-menu__footer-inner {
+    padding-inline: 1rem;
+    font-size: 0.5rem;
+  }
+
+  .finale-back-btn {
+    font-size: 0.5rem;
+  }
+
+  .site-menu__item-link {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .site-menu__socials {
+    padding-inline: 0.75rem;
+  }
+
+  .info-modal__header {
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .info-modal__title {
+    font-size: 1.25rem;
+  }
+
+  .poster-lightbox__caption {
+    padding: 0.55rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header__inner {
+    font-size: 0.65rem;
+  }
+
+  .brand-logo {
+    height: 1.5rem;
+  }
+
+  .site-header__actions {
+    gap: 0.6rem;
+  }
+
+  .landing-hud__title {
+    font-size: 1.55rem;
+  }
+
+  .landing-hud__subtitle {
+    font-size: 0.68rem;
+  }
+
+  .carousel-hud__actions {
+    width: 100%;
+  }
+
+  .carousel-hud__enter {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .poster-lightbox__actions {
+    width: 100%;
+  }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .landing-hud__inner {
+    padding-top: calc(4rem + env(safe-area-inset-top));
+    padding-bottom: 0.75rem;
+  }
+
+  .landing-hud__hero {
+    gap: 0.5rem;
+  }
+
+  .landing-hud__title {
+    font-size: clamp(1.35rem, 4vw, 2rem);
+  }
+
+  .landing-hud__pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .landing-pillar {
+    padding: 0.4rem 0.5rem;
+  }
+
+  .landing-pillar__sub {
+    display: none;
+  }
+
+  .project-hud__panel {
+    padding-top: calc(4.25rem + env(safe-area-inset-top));
+    padding-bottom: 0.75rem;
+  }
+
+  .project-hud__details {
+    margin-top: 0.65rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .project-hud__col-info {
+    flex: 1 1 55%;
+  }
+
+  .project-hud__col-role {
+    flex: 1 1 30%;
+  }
+
+  .ending-hud__inner {
+    padding-top: 4.5rem;
+    padding-bottom: 0.75rem;
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .ending-hud__left,
+  .ending-hud__right {
+    flex: 1 1 50%;
+  }
+
+  .ending-hud__right {
+    max-width: 50%;
+  }
+
+  .ending-fact {
+    padding: 0.55rem;
+  }
+
+  .finale-hud {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .finale-hud__center {
+    gap: 0.65rem;
+  }
+
+  .finale-cta-box {
+    padding: 0.75rem 1rem;
+  }
+
+  .finale-smiley {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .finale-footer {
+    bottom: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
