@@ -139,7 +139,7 @@ function drawVisualMotif(
     ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.65)';
     ctx.font = '600 13px monospace';
-    ctx.fillText('PERFORMANCE TRAJECTORY // LIVE KPI', rx + 30, ry + 38);
+    ctx.fillText('CAMPAIGN WORKFLOW // OVERVIEW', rx + 30, ry + 38);
   } else if (slide.preset === 'showcase') {
     // 9:16 Reel frame + 2 square post frames + motion timeline
     ctx.strokeStyle = slide.accentColor;
@@ -273,7 +273,7 @@ function drawVisualMotif(
       ctx.strokeRect(rx + 26, cy, rw - 52, 114);
       ctx.fillStyle = slide.accentColor;
       ctx.font = '700 14px monospace';
-      ctx.fillText('★★★★★  VERIFIED CLIENT', rx + 46, cy + 34);
+      ctx.fillText('CLIENT QUOTE // TODO(owner)', rx + 46, cy + 34);
       ctx.fillStyle = 'rgba(255,255,255,0.65)';
       ctx.fillRect(rx + 46, cy + 54, rw - 110, 8);
       ctx.fillStyle = 'rgba(255,255,255,0.32)';
@@ -282,7 +282,7 @@ function drawVisualMotif(
   } else if (slide.preset === 'contact') {
     ctx.fillStyle = slide.accentColor;
     ctx.font = '700 14px monospace';
-    ctx.fillText('DIRECT CHANNELS // 24/7', rx + 28, ry + 42);
+    ctx.fillText('DIRECT CHANNELS', rx + 28, ry + 42);
     const items = [
       ['EMAIL', 'partners@sargnexus.digital'],
       ['PHONE', '+91 8763585769'],

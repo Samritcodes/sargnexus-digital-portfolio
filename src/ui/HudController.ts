@@ -184,6 +184,8 @@ export class HudController {
     this.castleEyebrow.textContent = this.config.castle.eyebrow;
     this.castleHeadline.textContent = this.config.castle.headline;
     this.castleBio.textContent = this.config.castle.body;
+    const castleLearnSpan = this.castleLearnBtn.querySelector('span[data-scramble-text]') as HTMLElement | null;
+    if (castleLearnSpan) castleLearnSpan.textContent = this.config.castle.ctaLabel;
 
     this.finaleHeadline.textContent = this.config.finale.headline;
     this.finaleSubtext.textContent = this.config.finale.subtext;
@@ -422,11 +424,11 @@ export class HudController {
         <div class="inquiry-actions">
           <button type="submit" class="inquiry-submit">&gt; SEND BRIEF &lt;</button>
           <div class="inquiry-alt-links">
-            <a href="https://wa.me/918917237415" target="_blank" rel="noopener noreferrer">&gt; WHATSAPP</a>
+            <a href="https://wa.me/918917237415" target="_blank" rel="noopener noreferrer">&gt; WHATSAPP (TODO(owner): VERIFY NUMBER)</a>
             <button type="button" id="inq-copy-email" class="ending-fact__next">COPY EMAIL</button>
           </div>
         </div>
-        <div id="inq-status" style="color:#11ff00;font-weight:700;display:none;"></div>
+        <div id="inq-status" style="color:#ffd166;font-weight:700;display:none;"></div>
       </form>
     `;
 
@@ -450,7 +452,7 @@ export class HudController {
       const status = document.getElementById('inq-status');
       if (status) {
         status.style.display = 'block';
-        status.textContent = `BRIEF RECEIVED FOR ${name.toUpperCase() || 'YOUR BRAND'} // OUR TEAM RESPONDS WITHIN 24HRS.`;
+        status.textContent = `TODO(owner): CONNECT INQUIRY ENDPOINT FOR ${name.toUpperCase() || 'YOUR BRAND'} — USE DIRECT EMAIL (${this.config.email}) OR WHATSAPP.`;
       }
       form.reset();
     });
@@ -520,7 +522,7 @@ export class HudController {
       this.carouselNextBtn.disabled = projIdx === total - 1;
       this.carouselHintEl.textContent =
         projIdx === total - 1
-          ? 'SCROLL DOWN FOR ROBOTIC CORRIDOR & INFINITE CASTLE'
+          ? 'SCROLL DOWN FOR CORRIDOR · ABOUT US & CASTLE · CLIENTS'
           : `SCROLL OR CLICK CARD TO EXPLORE (${totalStr} PAGES)`;
     }
 
