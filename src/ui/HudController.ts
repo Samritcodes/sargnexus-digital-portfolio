@@ -55,14 +55,12 @@ export class HudController {
   private readonly videoStagePlayer = document.getElementById('video-stage-player') as HTMLElement;
   private readonly videoStageLabel = document.getElementById('video-stage-label') as HTMLElement;
   private readonly videoStageOpen = document.getElementById('video-stage-open') as HTMLAnchorElement;
-  private readonly videoStageLaunch = document.getElementById('video-stage-launch') as HTMLAnchorElement;
   private readonly videoStageIframe = document.getElementById('video-stage-iframe') as HTMLIFrameElement;
   private readonly posterStageViewer = document.getElementById('poster-stage-viewer') as HTMLElement;
   private readonly posterStageLabel = document.getElementById('poster-stage-label') as HTMLElement;
   private readonly posterStageExpand = document.getElementById('poster-stage-expand') as HTMLButtonElement;
   private readonly posterStageThumbBtn = document.getElementById('poster-stage-thumb-btn') as HTMLButtonElement;
   private readonly posterStageImg = document.getElementById('poster-stage-img') as HTMLImageElement;
-  private readonly posterStageOpenBtn = document.getElementById('poster-stage-open-btn') as HTMLButtonElement;
   private readonly posterLightbox = document.getElementById('poster-lightbox') as HTMLElement;
   private readonly posterLbMeta = document.getElementById('poster-lightbox-meta') as HTMLElement;
   private readonly posterLbImg = document.getElementById('poster-lightbox-img') as HTMLImageElement;
@@ -334,7 +332,6 @@ export class HudController {
 
     this.posterStageExpand.addEventListener('click', () => this.openPosterLightbox());
     this.posterStageThumbBtn.addEventListener('click', () => this.openPosterLightbox());
-    this.posterStageOpenBtn.addEventListener('click', () => this.openPosterLightbox());
     this.posterLbClose.addEventListener('click', () => this.closePosterLightbox());
     this.posterLbPrev.addEventListener('click', () => this.callbacks.onPrevSlide());
     this.posterLbNext.addEventListener('click', () => this.callbacks.onNextSlide());
@@ -592,9 +589,8 @@ export class HudController {
       }
     } else {
       this.videoStagePlayer.hidden = false;
-      this.videoStageLabel.textContent = `${activeSlide.badge ?? 'VIDEO'} · ${activeSlide.videoFileName ?? 'CLIENT REEL'}`;
+      this.videoStageLabel.textContent = `${activeSlide.badge ?? '01 / 11'}`;
       this.videoStageOpen.href = activeSlide.driveViewUrl;
-      this.videoStageLaunch.href = activeSlide.driveViewUrl;
 
       if (this.activeDriveFileId !== activeSlide.driveFileId) {
         this.activeDriveFileId = activeSlide.driveFileId;
@@ -608,7 +604,7 @@ export class HudController {
       if (this.currentMode !== 'project') this.closePosterLightbox();
     } else {
       this.posterStageViewer.hidden = false;
-      this.posterStageLabel.textContent = `${activeSlide.badge ?? 'POSTER'} · PURESPACE STUDIO`;
+      this.posterStageLabel.textContent = `${activeSlide.badge ?? '01 / 05'}`;
       this.posterStageImg.src = activeSlide.posterUrl;
       this.posterStageImg.alt = activeSlide.headline;
       if (!this.posterLightbox.hidden) {

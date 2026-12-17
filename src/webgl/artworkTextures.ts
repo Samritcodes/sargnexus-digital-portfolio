@@ -222,61 +222,47 @@ function drawVisualMotif(
       });
     }
   } else if (slide.preset === 'video-reel') {
-    // Main 16:9 / 9:16 Video & Testimony Screening Frame
-    const vx = rx + 24;
-    const vy = ry + 26;
-    const vw = rw - 48;
-    const vh = 250;
-    ctx.fillStyle = `${slide.accentColor}16`;
-    ctx.fillRect(vx, vy, vw, vh);
-    ctx.strokeStyle = slide.accentColor;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(vx, vy, vw, vh);
+    if (slide.driveFileId) {
+      // Minimalist clean screening backdrop — avoids redundant fake controls behind the live player
+      const vx = rx + 24;
+      const vy = 84;
+      const vw = rw - 48;
+      const vh = 548;
+      ctx.fillStyle = 'rgba(8, 10, 16, 0.72)';
+      ctx.fillRect(vx, vy, vw, vh);
+      ctx.strokeStyle = `${slide.accentColor}44`;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(vx, vy, vw, vh);
+    } else {
+      // Briefing / placeholder screening bay
+      const vx = rx + 24;
+      const vy = ry + 26;
+      const vw = rw - 48;
+      const vh = 250;
+      ctx.fillStyle = `${slide.accentColor}16`;
+      ctx.fillRect(vx, vy, vw, vh);
+      ctx.strokeStyle = slide.accentColor;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(vx, vy, vw, vh);
 
-    // Play circle & triangle icon in center
-    const cx = vx + vw * 0.5;
-    const cy = vy + vh * 0.46;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 34, 0, Math.PI * 2);
-    ctx.strokeStyle = slide.accentColor;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(cx - 10, cy - 15);
-    ctx.lineTo(cx + 18, cy);
-    ctx.lineTo(cx - 10, cy + 15);
-    ctx.closePath();
-    ctx.fillStyle = '#ffffff';
-    ctx.fill();
+      const cx = vx + vw * 0.5;
+      const cy = vy + vh * 0.46;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+      ctx.strokeStyle = slide.accentColor;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - 10, cy - 15);
+      ctx.lineTo(cx + 18, cy);
+      ctx.lineTo(cx - 10, cy + 15);
+      ctx.closePath();
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
 
-    ctx.fillStyle = slide.accentColor;
-    ctx.font = '700 12px monospace';
-    ctx.fillText(
-      slide.videoFileName
-        ? `LIVE REEL // ${slide.videoFileName}`
-        : 'REC ● HD VIDEO BAY',
-      vx + 16,
-      vy + 24,
-    );
-
-    // Audio waveform + scrub timeline below
-    for (let i = 0; i < 28; i++) {
-      const barH = 12 + ((i * 19 + 7) % 34);
-      ctx.fillStyle = i < 16 ? slide.accentColor : 'rgba(255,255,255,0.28)';
-      ctx.fillRect(rx + 26 + i * 15, ry + 332 - barH, 8, barH);
+      ctx.fillStyle = slide.accentColor;
+      ctx.font = '700 14px monospace';
+      ctx.fillText('REC ● HD VIDEO BAY', vx + 16, vy + 26);
     }
-    ctx.fillStyle = 'rgba(255,255,255,0.12)';
-    ctx.fillRect(rx + 26, ry + 360, rw - 52, 10);
-    ctx.fillStyle = slide.accentColor;
-    ctx.fillRect(rx + 26, ry + 360, (rw - 52) * 0.58, 10);
-    ctx.fillStyle = 'rgba(255,255,255,0.65)';
-    ctx.font = '600 11px monospace';
-    ctx.fillText(
-      slide.driveViewUrl
-        ? 'ACTIVE SCREENING · CLICK PANEL OR ↗ TO OPEN IN NEW TAB'
-        : '00:26 / 00:45 // READY FOR VIDEO & QUOTE',
-      rx + 26,
-      ry + 392,
-    );
   } else if (slide.preset === 'feedback') {
     // Verified review cards
     [0, 1, 2].forEach((idx) => {
@@ -371,43 +357,43 @@ export function createSlideCanvasTexture(
 
     // Header row
     ctx.fillStyle = slide.accentColor;
-    ctx.font = '700 15px monospace';
+    ctx.font = '700 18px monospace';
     ctx.fillText(slide.sectionCode, 64, 72);
 
     if (slide.badge) {
+      ctx.font = '700 14px monospace';
       ctx.strokeStyle = slide.accentColor;
-      ctx.strokeRect(64, 88, ctx.measureText(slide.badge).width + 26, 28);
+      ctx.strokeRect(64, 88, ctx.measureText(slide.badge).width + 26, 30);
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 12px monospace';
-      ctx.fillText(slide.badge, 77, 107);
+      ctx.fillText(slide.badge, 77, 108);
     }
 
     // Headline & subheadline
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 44px monospace';
-    let nextY = wrapText(ctx, slide.headline, 64, 178, 620, 50);
+    ctx.font = '800 48px monospace';
+    let nextY = wrapText(ctx, slide.headline, 64, 178, 620, 54);
 
-    ctx.fillStyle = '#a9b0be';
-    ctx.font = '600 15px monospace';
-    nextY = wrapText(ctx, slide.subheadline, 64, nextY + 12, 620, 24);
+    ctx.fillStyle = '#b6bece';
+    ctx.font = '600 18px monospace';
+    nextY = wrapText(ctx, slide.subheadline, 64, nextY + 12, 620, 26);
 
     // Bullet points
-    let bulletY = Math.max(nextY + 34, 330);
+    let bulletY = Math.max(nextY + 34, 336);
     slide.bullets.forEach((b) => {
       ctx.fillStyle = slide.accentColor;
-      ctx.fillRect(64, bulletY - 12, 8, 8);
-      ctx.fillStyle = '#eceef4';
-      ctx.font = '600 18px monospace';
-      bulletY = wrapText(ctx, b, 88, bulletY, 600, 26) + 18;
+      ctx.fillRect(64, bulletY - 13, 8, 8);
+      ctx.fillStyle = '#f0f2f8';
+      ctx.font = '600 21px monospace';
+      bulletY = wrapText(ctx, b, 90, bulletY, 595, 29) + 18;
     });
 
     // Right-hand structured visual diagram
     drawVisualMotif(ctx, slide, w, h, logoImg, posterImg);
 
     // Bottom footer strip
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.font = '600 12px monospace';
-    ctx.fillText('SARGNEXUS DIGITAL — COMPLETE COMPANY PORTFOLIO', 64, h - 42);
+    ctx.fillStyle = 'rgba(255,255,255,0.42)';
+    ctx.font = '600 14px monospace';
+    ctx.fillText('SARGNEXUS DIGITAL — COMPLETE COMPANY PORTFOLIO', 64, h - 40);
   };
 
   drawFrame();
@@ -488,47 +474,47 @@ export function createCarouselCardTexture(
 
     // Main Page Title
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 56px monospace';
-    const afterTitleY = wrapText(ctx, project.shortTitle, 64, 185, w - 140, 66);
+    ctx.font = '800 60px monospace';
+    const afterTitleY = wrapText(ctx, project.shortTitle, 64, 188, w - 140, 68);
 
     // Page Summary
-    ctx.fillStyle = '#c8cedc';
-    ctx.font = '600 20px monospace';
-    const afterInfoY = wrapText(ctx, project.info, 64, afterTitleY + 22, w - 160, 30);
+    ctx.fillStyle = '#d3d9e6';
+    ctx.font = '600 22px monospace';
+    const afterInfoY = wrapText(ctx, project.info, 64, afterTitleY + 22, w - 140, 32);
 
     // Key Highlights preview (top highlights or briefing + video count)
-    let py = Math.max(afterInfoY + 42, 415);
+    let py = Math.max(afterInfoY + 40, 420);
     const previewItems =
       project.slides.length > 5
         ? [
-            { num: '01', text: project.slides[0].headline },
-            { num: '02', text: project.slides[1].headline },
-            { num: '03–13', text: `${project.slides.length - 2} LIVE CLIENT VIDEO REELS` },
-            { num: '↗', text: 'CLICK ANY REEL BAY TO PLAY OR OPEN IN NEW TAB' },
-          ]
+          { num: '01', text: project.slides[0].headline },
+          { num: '02', text: project.slides[1].headline },
+          { num: '03–13', text: `${project.slides.length - 2} LIVE CLIENT VIDEO REELS` },
+          { num: '↗', text: 'CLICK ANY REEL BAY TO PLAY OR EXPAND' },
+        ]
         : project.slides.length === 5
           ? [
-              { num: '01', text: project.slides[0].headline },
-              { num: '02', text: project.slides[1].headline },
-              { num: '03', text: project.slides[2].headline },
-              { num: '04–05', text: 'TIMES OF BHUBANESWAR & LIVING DIORAMA' },
-            ]
+            { num: '01', text: project.slides[0].headline },
+            { num: '02', text: project.slides[1].headline },
+            { num: '03', text: project.slides[2].headline },
+            { num: '04–05', text: 'TIMES OF BHUBANESWAR & LIVING DIORAMA' },
+          ]
           : project.slides.map((s, i) => ({ num: `0${i + 1}`, text: s.headline }));
 
     previewItems.forEach((item) => {
       ctx.fillStyle = project.accentColor;
-      ctx.font = '700 18px monospace';
+      ctx.font = '700 20px monospace';
       ctx.fillText(item.num, 64, py);
       ctx.fillStyle = '#ffffff';
-      ctx.font = '700 20px monospace';
-      ctx.fillText(item.text, 134, py);
-      py += 46;
+      ctx.font = '700 22px monospace';
+      ctx.fillText(item.text, 146, py);
+      py += 48;
     });
 
     // Bottom CTA tag
-    ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    ctx.font = '600 16px monospace';
-    ctx.fillText('CLICK CARD OR > OPEN PAGE < TO EXPLORE IN 3D', 64, h - 58);
+    ctx.fillStyle = 'rgba(255,255,255,0.58)';
+    ctx.font = '600 18px monospace';
+    ctx.fillText('CLICK CARD OR > OPEN PAGE < TO EXPLORE IN 3D', 64, h - 54);
   };
 
   drawCard();
@@ -649,6 +635,7 @@ export function createCarouselBackdropTexture(): THREE.CanvasTexture {
     '00:00:18 [page-05] videos :: 11 client reels · bespoke edits',
     '00:00:21 [page-06] client feedback :: testimonials & case results',
     '00:00:24 [page-07] why choose us :: contact & strategy',
+    '00:00:27 [build-author] SAMWasHere :: original codebase',
   ];
 
   for (let row = 0; row < 34; row++) {

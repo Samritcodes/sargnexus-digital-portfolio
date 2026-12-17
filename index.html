@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="author" content="SAMWasHere — Samrit Kumar Bhutia (@Samritcodes)" />
+    <meta name="copyright" content="Samrit Kumar Bhutia (SAMWasHere)" />
     <title>SARGNEXUS DIGITAL — Company Portfolio</title>
     <link rel="icon" type="image/png" href="/images/sargnexus_digital_logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -166,10 +168,10 @@
           <div id="slide-rail-pills" class="slide-pills" hidden></div>
 
           <div id="video-stage-player" class="video-stage" hidden>
-            <div class="video-stage__header">
+            <div class="video-stage__bar">
               <span class="video-stage__status">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span id="video-stage-label">SCREENING 01 // 11</span>
+                <span id="video-stage-label">01 / 11</span>
               </span>
               <a
                 id="video-stage-open"
@@ -177,45 +179,35 @@
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Open full video in new tab"
+                title="Open full video in new tab"
               >
-                <span>&#8599; OPEN IN NEW TAB</span>
+                &#8599;
               </a>
             </div>
             <div class="video-stage__frame-wrap">
               <iframe
                 id="video-stage-iframe"
                 class="video-stage__iframe"
-                title="Client Video Screening"
+                title="Client Video"
                 allow="autoplay; fullscreen; encrypted-media"
                 allowfullscreen
               ></iframe>
             </div>
-            <a
-              id="video-stage-launch"
-              class="video-stage__footer"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>CLICK VIDEO PANEL OR HERE TO WATCH FULL VIDEO &#8599;</span>
-            </a>
           </div>
 
           <div id="poster-stage-viewer" class="poster-stage" hidden>
             <div class="poster-stage__header">
               <span class="poster-stage__status">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span id="poster-stage-label">POSTER 01 // 05</span>
+                <span id="poster-stage-label">01 / 05</span>
               </span>
-              <button type="button" id="poster-stage-expand" class="poster-stage__open">
-                &#x2922; FULL VIEW
+              <button type="button" id="poster-stage-expand" class="poster-stage__open" aria-label="Expand full poster" title="Expand full view">
+                &#x2922;
               </button>
             </div>
             <button type="button" id="poster-stage-thumb-btn" class="poster-stage__frame-btn" aria-label="Expand poster full view">
               <img id="poster-stage-img" class="poster-stage__img" src="" alt="Client poster preview" />
-            </button>
-            <button type="button" id="poster-stage-open-btn" class="poster-stage__footer">
-              CLICK POSTER OR HERE TO VIEW FULL IMAGE &#x2922;
             </button>
           </div>
 

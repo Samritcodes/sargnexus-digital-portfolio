@@ -192,10 +192,12 @@ export class GalleryExperience {
     this.mainScene.background = this.bgColor;
     this.mainScene.fog = new THREE.FogExp2('#05060a', 0.022);
 
-    this.mainCamera = new THREE.PerspectiveCamera(46, width / height, 0.1, 100);
+    const aspect = width / Math.max(1, height);
+    const adaptiveFov = this.computeAdaptiveFov(aspect);
+    this.mainCamera = new THREE.PerspectiveCamera(adaptiveFov, aspect, 0.1, 100);
     this.mainCamera.position.set(0, 0.1, 6.5);
 
-    this.subCamera = new THREE.PerspectiveCamera(46, width / height, 0.1, 100);
+    this.subCamera = new THREE.PerspectiveCamera(adaptiveFov, aspect, 0.1, 100);
 
     // Setup dedicated scenes for Corridor, Infinite Castle, and Crimson Finale
     this.corridorStage = createFurnishedCorridor();
@@ -742,15 +744,25 @@ export class GalleryExperience {
     window.addEventListener('pointerup', this.handlePointerUp);
   }
 
+  private computeAdaptiveFov(aspect: number): number {
+    if (aspect >= 1) return 46;
+    // Widen vertical FOV smoothly on portrait phones/tablets so 3D cards & gallery bays stay framed
+    return THREE.MathUtils.clamp(46 / Math.pow(Math.max(aspect, 0.35), 0.42), 46, 68);
+  }
+
   private handleResize = (): void => {
     if (this.disposed) return;
     const w = window.innerWidth;
-    const h = window.innerHeight;
+    const h = Math.max(1, window.innerHeight);
     const dpr = Math.min(window.devicePixelRatio, 2);
+    const aspect = w / h;
+    const adaptiveFov = this.computeAdaptiveFov(aspect);
 
-    this.mainCamera.aspect = w / h;
+    this.mainCamera.fov = adaptiveFov;
+    this.mainCamera.aspect = aspect;
     this.mainCamera.updateProjectionMatrix();
-    this.subCamera.aspect = w / h;
+    this.subCamera.fov = adaptiveFov;
+    this.subCamera.aspect = aspect;
     this.subCamera.updateProjectionMatrix();
 
     this.renderer.setSize(w, h);
@@ -921,10 +933,18 @@ export class GalleryExperience {
   };
 
   private handlePointerDown = (e: PointerEvent): void => {
+    if (
+      document.body.classList.contains('is--menu-open') ||
+      document.body.classList.contains('is--lightbox-open')
+    ) {
+      return;
+    }
     const target = e.target as HTMLElement | null;
     if (
       target &&
-      target.closest('header, nav, button, a, aside, iframe, .video-stage, .poster-stage')
+      target.closest(
+        'header, nav, button, a, aside, iframe, .video-stage, .poster-stage, .slide-pills, .ending-fact, .info-modal, .poster-lightbox, .site-menu',
+      )
     ) {
       return;
     }
@@ -1181,10 +1201,11 @@ export class GalleryExperience {
         this.onSlideChange(activeIdx, totalSlides);
       }
 
+      const portraitPullback = this.mainCamera.aspect < 1 ? (1 - this.mainCamera.aspect) * 1.45 : 0;
       this.mainCamera.position.set(
         this.pointerX * 0.34,
         0.18 - this.pointerY * 0.14,
-        this.isCylindricalRoom ? 6.65 : 6.2,
+        (this.isCylindricalRoom ? 6.65 : 6.2) + portraitPullback,
       );
       this.mainCamera.lookAt(this.pointerX * 0.16, 0.08 - this.pointerY * 0.1, -2.3);
 
@@ -1248,7 +1269,7 @@ export class GalleryExperience {
         this.corridorPortalCard.visible = corridorExpand > 0.005;
         const portalRel = 1.15 * (1 - corridorExpand);
         const camDist = 6.2 - 1.35;
-        const visH = 2 * Math.tan(THREE.MathUtils.degToRad(46 * 0.5)) * camDist;
+        const visH = 2 * Math.tan(THREE.MathUtils.degToRad(this.mainCamera.fov * 0.5)) * camDist;
         const visW = visH * this.mainCamera.aspect;
         const exactScaleY = visH / 2.48;
         const exactScaleX = visW / 4.05;
